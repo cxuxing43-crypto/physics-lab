@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="按知识板块查找高中物理习题。读题、调节物理量、观察运动和受力，再查看分步解析。">
+<title>高中物理动态实验室</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjEyIiBmaWxsPSIjMjM1OWQ4Ii8+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS42Ij48ZWxsaXBzZSBjeD0iMjAiIGN5PSIyMCIgcng9IjE1IiByeT0iNi4zIiB0cmFuc2Zvcm09InJvdGF0ZSgtNDIgMjAgMjApIi8+PGVsbGlwc2UgY3g9IjIwIiBjeT0iMjAiIHJ4PSIxNSIgcnk9IjYuMyIgdHJhbnNmb3JtPSJyb3RhdGUoNDIgMjAgMjApIi8+PC9nPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIyLjc1IiBmaWxsPSIjZmZjYTY3Ii8+PGNpcmNsZSBjeD0iMzAuNSIgY3k9IjEwLjQiIHI9IjIuNSIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+<style>*{box-sizing:border-box}
+:root{--ink:#13233e;--sub:#54667e;--line:#dce4f0;--blue:#2358d4;--wash:#edf3ff;--green:#087961;--orange:#b64313;--card:#fff;color:var(--ink);background:#f4f7fc;font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:100%;line-height:1.58;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,dl,dt,dd{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,summary,select,a,input[type=range],input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+a{text-decoration:none;color:inherit}
+button,select{border:0;padding:0;background:none}
+button,a,select{transition:background .14s,color .14s,border-color .14s}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #6498ff;outline-offset:3px}
+button,.share,.brand,nav a,h2,.quiet,.blue,.icon{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ico{width:20px;height:20px;flex:none}
+.wrap{max-width:1252px;margin:auto;padding:0 36px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;min-height:72px;gap:56px}
+.brand{font-size:1.225rem;font-weight:720;letter-spacing:-.02em;gap:11px;white-space:nowrap}
+nav{display:flex;align-self:stretch;gap:34px}
+nav a{position:relative;font-weight:550;color:var(--sub);font-size:.975rem;white-space:nowrap}
+nav a[aria-current],nav a:hover,.trail a:hover,.quiet:hover,.icon:hover{color:var(--blue)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;border-radius:4px 4px 0 0;left:0;right:0;background:var(--blue)}
+.share,.blue{background:var(--blue);color:#fff;min-height:40px;font-size:.9375rem;padding:8px 16px;border-radius:10px;font-weight:550}
+.share{margin-left:auto}
+.share:hover,.blue:hover,#play:hover{background:#1446ba}
+main.wrap{padding-top:26px;padding-bottom:50px}
+.trail{font-size:.9rem;color:var(--sub);display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.trail span,.group h2 span{color:#93a4bc;font-weight:400}
+.headline,.line,.dirhead,.solution-top,.solutions>summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.headline{margin:8px 0 22px}
+h1{font-size:clamp(1.55rem,2.45vw,2.125rem);font-weight:720;line-height:1.32;letter-spacing:-.028em}
+.quiet{color:var(--sub);font-size:.91rem;padding:6px 0;white-space:nowrap}
+.quiet .ico{width:17px}
+.workspace{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr);gap:20px;align-items:start}
+.paper,.lab,.solutions,.group,.empty{min-width:0;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 9px #213b6c04}
+.paper,.lab{padding:22px 25px 18px}
+.paper{display:flex;flex-direction:column;align-self:stretch}
+.lab{align-self:stretch}
+h2{font-size:1.125rem;line-height:1.4;font-weight:675;gap:9px}
+h2 .ico{color:var(--blue);width:21px;height:21px}
+.label{background:var(--wash);color:#2252c5;font-size:.83rem;font-weight:600;border-radius:6px;padding:3px 9px}
+i,.formula{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.question{margin:16px 0 2px;font-size:1.04rem;line-height:1.9;text-align:justify;color:#22344d}
+.diagram{display:block;width:85%;max-width:335px;min-height:122px;flex:1;object-fit:contain;align-self:center;margin:14px 0 20px;max-height:205px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;scroll-margin-top:12px}
+.math{white-space:nowrap}
+#options button{border:1px solid #d6dfed;min-height:50px;gap:12px;border-radius:11px;justify-content:flex-start;padding:9px 15px;font-weight:550;font-size:1.02rem}
+#options button span{display:grid;place-items:center;height:25px;width:25px;background:#f0f4fa;color:#405577;border-radius:7px;font-size:.875rem;font-weight:650}
+#options button:hover,.adjust button:hover,.filter button:hover,#critical:hover{border-color:#8babf4;color:#174fc8;background:#f3f7ff}
+#options button.right{background:#eefbf7;border-color:#55bda6;color:var(--green)}
+#options button.wrong{background:#fff5ef;border-color:#f8ab76;color:var(--orange)}
+#options .right span{background:#07836b;color:white}
+#options .wrong span{background:#c4531b;color:white}
+#result{font-size:.875rem;color:var(--sub);margin-top:13px;text-align:center}
+#result.right{color:var(--green)}
+#result.wrong{color:var(--orange)}
+.switch{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;font-size:.9rem;cursor:pointer;color:#344660;position:relative}
+.switch input{position:absolute;opacity:0;inset:0;width:100%;margin:0}
+.switch span{border-radius:18px;width:36px;height:21px;background:#97a7bf;display:flex;align-items:center;padding:3px}
+.switch span:after{content:"";width:15px;height:15px;border-radius:100%;background:white;box-shadow:0 1px 4px #0001;transition:transform .14s}
+.switch input:checked+span{background:var(--blue)}
+.switch input:checked+span:after{transform:translateX(15px)}
+.switch input:focus-visible+span{outline:3px solid #91baff;outline-offset:3px}
+.scene{position:relative;margin-top:16px;overflow:hidden;border-radius:13px;background-color:#f6f9ff;background-image:linear-gradient(to right,#dce7fa83 1px,transparent 1px),linear-gradient(#dce7fa83 1px,transparent 1px);background-size:24px 24px;background-position:center}
+#motion{width:100%;height:clamp(258px,21.9vw,290px);display:block}
+#state{position:absolute;top:10px;left:13px;display:inline-flex;align-items:center;gap:6px;border-radius:7px;font-size:.875rem;font-weight:600;color:var(--green);background:#def4ec;padding:4px 10px}
+[data-state=slide] #state{background:#ffead9;color:var(--orange)}
+[data-state=edge] #state{background:#e0eaff;color:var(--blue)}
+.player,.adjust,.loadRow{display:flex;align-items:center;gap:14px}
+.player{padding:14px 0;border-bottom:1px solid #e6ecf4}
+#play{width:38px;height:38px;flex:none;background:var(--blue);color:white;border-radius:50%}
+.icon{padding:5px;color:#425975}
+#timer{font-size:.875rem;font-weight:550;white-space:nowrap;min-width:48px;text-align:right}
+select{appearance:none;border-radius:8px;background:#f0f4fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23405577' stroke-width='1.6' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/10px;padding:7px 26px 7px 11px;font-size:.875rem;font-weight:550}
+input[type=range]{--fill:0%;display:block;width:100%;min-width:0;margin:0;height:30px;appearance:none;background:transparent;accent-color:var(--blue)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--blue) var(--fill),#dfe7f4 var(--fill));border-radius:6px}
+input[type=range]::-moz-range-track{height:6px;background:linear-gradient(to right,var(--blue) var(--fill),#dfe7f4 var(--fill));border-radius:6px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6px;background:var(--blue);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #2358d43d,0 1px 4px #12347b35}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--blue);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #2358d43d,0 1px 4px #12347b35}
+#time{flex:1}
+#time::-webkit-slider-thumb{width:15px;height:15px;border-width:2px;margin-top:-4.5px}
+.loadRow{margin-top:12px;font-weight:600;gap:10px}
+#value{color:var(--blue);font-size:1.24rem;font-weight:680}
+#critical{margin-left:auto;font-size:.875rem;color:var(--blue);background:#eef4ff;padding:5px 11px;border-radius:8px}
+.adjust{align-items:flex-start;margin-top:5px;gap:12px}
+.adjust button{border:1px solid var(--line);width:32px;height:32px;border-radius:8px;color:#405575;font-size:1.25rem}
+.rail{flex:1}
+.scale{display:flex;justify-content:space-between;color:#62748e;font-size:.8rem;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#f5f8fd;margin-top:14px;padding:13px 0;border-radius:11px;text-align:center}
+.stats div+div{border-left:1px solid #dde5f2}
+.stats dt{font-size:.865rem;color:var(--sub)}
+.stats dd{font-size:1.15rem;font-weight:650;margin-top:3px}
+.stats small{font-size:.8125rem;font-weight:500}
+#actual{color:var(--green)}
+[data-state=slide] #drop{color:var(--orange)}
+.setting{font-size:.875rem;margin-top:10px;color:var(--sub)}
+.setting p,.extend p{margin-top:9px;line-height:1.8}
+.setting summary{display:inline-flex;gap:7px;align-items:center;list-style:none}
+.setting summary:after,.extend summary:after{content:"＋";font-weight:bold}
+.setting[open] summary:after,.extend[open] summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+.solutions{margin-top:20px;padding:0 24px}
+.solutions>summary{min-height:69px;list-style:none}
+.expand{font-size:.925rem;color:var(--blue);font-weight:550}
+.expand:after{content:"展开解析　＋"}
+.solutions[open] .expand:after{content:"收起解析　−"}
+.answer{padding:18px 0 22px;border-top:1px solid var(--line)}
+.solution-top{align-items:baseline;flex-wrap:wrap;color:var(--blue)}
+.solution-top span{font-size:.9rem;color:var(--sub)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:22px 0}
+.steps article+article{border-left:1px solid var(--line);padding-left:25px}
+h3{font-size:1.075rem}
+.steps p,.take,.extend p{color:#364d69;margin-top:9px;line-height:1.8}
+.formula{font-size:1.06rem;margin-top:9px;color:#1749ac}
+.take{border-radius:10px;background:var(--wash);padding:12px 16px}
+.extend{margin-top:16px}
+.extend summary{display:flex;align-items:center;justify-content:space-between;color:#274269;font-weight:600}
+.dirhead{align-items:flex-end}
+.dirhead h1{margin-top:6px}
+.search,.share-link{display:flex;align-items:center;gap:9px}
+.search{padding:10px 15px;background:white;border:1px solid var(--line);border-radius:12px;min-width:310px;color:var(--sub)}
+.search input,.share-link input{width:100%;min-width:0;border:0;background:transparent;outline:none}
+.search:focus-within{outline:2px solid var(--blue)}
+.filter{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 15px}
+.filter button{background:white;padding:8px 18px;border-radius:10px;font-size:.95rem;color:#3b5271;border:1px solid var(--line)}
+.filter button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#count,.small,#copy-info{font-size:.875rem;color:var(--sub)}
+.group,.empty{margin-top:15px;overflow:hidden}
+.group h2{padding:19px 25px}
+.record{display:flex;align-items:center;gap:26px;padding:21px 25px;border-top:1px solid #e4eaf3}
+.record img{width:195px}
+.record h3{font-size:1.2rem;margin:4px 0}
+.record p{font-size:.9rem;color:var(--sub)}
+.record:hover{background:#f8fbff}
+.record:hover h3{color:var(--blue)}
+.enter{margin-left:auto;color:var(--blue);background:var(--wash);font-size:.95rem;font-weight:580;padding:8px 15px;border-radius:9px;white-space:nowrap}
+.empty{padding:60px 22px;text-align:center}
+.empty p{margin:10px 0 22px;color:var(--sub)}
+dialog{width:min(395px,94%);color:var(--ink);background:#fff;border:0;box-shadow:0 12px 90px #10255125;border-radius:18px;padding:18px 22px 13px;text-align:center}
+dialog::backdrop{background:#091b3966}
+#close{font-size:1.5rem;line-height:1}
+#shared-title{margin:12px 0 0}
+#qr{display:block;max-width:100%;margin:auto}
+#download{display:inline-block;color:var(--blue);margin:0 0 17px;font-size:.93rem}
+.share-link{background:#f3f6fc;border-radius:9px;padding:5px 5px 5px 11px}
+.share-link input{flex:1;text-overflow:ellipsis;font-size:.875rem;color:var(--sub)}
+.share-link button{padding:7px 12px}
+#copy-info{min-height:22px}
+@media(max-width:1070px){
+ .wrap{padding-inline:22px}.paper,.lab{padding:19px}.workspace{gap:16px;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}.question{font-size:1rem;line-height:1.8}
+ .bar{gap:35px}.stats dt{font-size:.815rem}.stats dd{font-size:1.02rem}.player{gap:11px}
+}
+@media(max-width:860px){
+ .wrap{padding-inline:17px}.workspace{grid-template-columns:1fr}.bar{gap:24px}.brand{font-size:1.125rem}nav{gap:18px}
+ .paper{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}.paper .line,.paper #options,.paper #result{grid-column:1/-1}
+ .paper p.question,.paper #result,.diagram{margin:0}.diagram{width:100%}
+ #options{grid-template-columns:repeat(4,1fr)}#options button{gap:7px;padding-inline:10px}
+ .steps{grid-template-columns:1fr;gap:17px}.steps article+article{padding:15px 0 0;border:0;border-top:1px solid var(--line)}
+ .share{padding:8px 11px}.stats dt{font-size:.875rem}.stats dd{font-size:1.15rem}
+ .record img{width:135px}.record{gap:16px}
+}
+@media(max-width:680px){
+ .bar{flex-wrap:wrap;min-height:0;gap:8px 15px;padding-top:12px}.brand{font-size:1.07rem;gap:8px}.brand img{width:32px;height:32px}
+ nav{order:3;width:100%;gap:26px}nav a{font-size:.91rem;padding:9px 2px;gap:6px}nav .ico{width:18px}.share{font-size:.875rem;gap:6px;min-height:36px}
+ main.wrap{padding-top:16px;padding-bottom:25px}.wrap{padding-inline:13px}
+ .trail{font-size:.84rem;gap:8px}.headline{margin:8px 0 15px}h1{font-size:1.45rem}.quiet{display:none}
+ .paper,.lab,.solutions{border-radius:14px;padding:16px}.paper{display:flex;align-items:stretch;gap:10px}
+ .question{line-height:1.78}h2{font-size:1.05rem}.diagram{width:min(82%,300px);min-height:0;max-height:120px;flex:auto}
+ #options{grid-template-columns:repeat(2,1fr);gap:8px}#options button{min-height:44px;font-size:1rem;gap:10px}
+ #motion{height:238px}.scene{margin-top:13px}.player{gap:8px;padding:12px 0}#play{width:36px;height:36px}.player .icon{padding:3px}
+ #timer{font-size:.8rem;min-width:42px}select{padding:7px 22px 7px 7px;font-size:.8125rem;background-position:right 6px center}
+ .switch{gap:6px;font-size:.84rem}.switch span{width:34px;height:20px}.switch span:after{width:14px;height:14px}.switch input:checked+span:after{transform:translateX(14px)}
+ .adjust{gap:9px}.loadRow{font-size:.95rem}.stats{grid-template-columns:1fr 1fr;row-gap:12px;padding:11px 0}.stats div:nth-child(3){border-left:0}.stats dd{margin:0}
+ .setting{margin-top:12px}.solutions{margin-top:15px;padding-block:0}.solutions>summary{min-height:60px}.expand{font-size:.83rem}
+ .dirhead{display:grid;grid-template-columns:1fr}.search{min-width:0}.filter{gap:7px;margin:18px 0 12px}.filter button{padding:7px 12px;font-size:.9rem}
+ .group h2{padding:16px}.record{flex-direction:column;gap:13px;align-items:stretch;padding:18px}.record img{width:65%;align-self:center}
+ .enter{margin:0;text-align:center}.record h3{font-size:1.1rem}.solution-top span{font-size:.825rem}
+}
+@media(max-width:375px){
+ .share span{display:none}.brand{font-size:1rem}h1{font-size:1.28rem}.wrap{padding-inline:9px}.paper,.lab,.solutions{padding-inline:12px}
+ .player{gap:6px}.loadRow{gap:6px}#critical{padding:5px 8px}.switch{font-size:.8125rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ :root{background:white;color:black}.top,.lab,.solutions,.quiet,#result,.trail{display:none!important}
+ .wrap{width:100%;max-width:100%;padding:0}.workspace{display:block}.paper{box-shadow:none;border:0;padding:0;display:flex}
+ .diagram{height:165px;min-height:165px;flex:auto}.question{font-size:13pt!important}#options{grid-template-columns:repeat(4,1fr)}
+ #options button{background:white!important;color:black!important;border-color:#bbb!important}#options button span{background:white!important;color:black!important}
+}
+</style>
+
+
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="?q=001"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjEyIiBmaWxsPSIjMjM1OWQ4Ii8+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS42Ij48ZWxsaXBzZSBjeD0iMjAiIGN5PSIyMCIgcng9IjE1IiByeT0iNi4zIiB0cmFuc2Zvcm09InJvdGF0ZSgtNDIgMjAgMjApIi8+PGVsbGlwc2UgY3g9IjIwIiBjeT0iMjAiIHJ4PSIxNSIgcnk9IjYuMyIgdHJhbnNmb3JtPSJyb3RhdGUoNDIgMjAgMjApIi8+PC9nPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIyLjc1IiBmaWxsPSIjZmZjYTY3Ii8+PGNpcmNsZSBjeD0iMzAuNSIgY3k9IjEwLjQiIHI9IjIuNSIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" width="38" height="38" alt="">高中物理动态实验室</a>
+  <nav aria-label="网站导航"><a id="experiment-link" href="./">习题实验</a><a id="catalog-link" href="?view=index">知识目录</a></nav>
+  <button class="share" id="share" aria-haspopup="dialog">分享本题</button>
+ </div>
+</header>
+<main id="main" class="wrap"><noscript>请启用浏览器中的 JavaScript 以使用目录和交互实验。</noscript></main>
+<dialog id="share-dialog" aria-labelledby="share-head">
+ <div class="line"><h2 id="share-head">扫码分享</h2><button class="icon" id="close" aria-label="关闭分享">×</button></div>
+ <p id="shared-title"></p>
+ <img id="qr" alt="本页二维码" width="232" height="232">
+ <a id="download" download>保存二维码</a>
+ <div class="share-link"><input id="address" readonly aria-label="分享网址"><button id="copy" class="blue">复制链接</button></div>
+ <div id="copy-info" role="status"></div>
+</dialog>
+<script>
+window.BANK={"items":[{"id":"001","title":"多大的推力能让 B 不下滑？","tags":["水平推力","静摩擦力","连接体","整体法与隔离法","临界条件"],"question":"如图所示，物块 A、B 的质量分别为 \u003cspan class='math'>\u003ci>m\u003c/i>₁ = 4 kg\u003c/span>、\u003cspan class='math'>\u003ci>m\u003c/i>₂ = 1 kg\u003c/span>。A、B 间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₁ = 0.5\u003c/span>，A 与水平地面间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₂ = 0.5\u003c/span>。设最大静摩擦力与滑动摩擦力大小相等，\u003ci>g\u003c/i> 取 \u003cspan class='math'>10 m/s²\u003c/span>。\u003cbr>在水平力 \u003ci>F\u003c/i> 的推动下，要使 A、B 一起运动且 B 不下滑，则力 \u003ci>F\u003c/i> 的大小可能是（　）。","figure":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTQ2IiBmaWxsPSJub25lIj4KPHRpdGxlPuawtOW5s+WKm+S9nOeUqOS4i+eahOS4pOS4queJqeWdlzwvdGl0bGU+CjxkZWZzPgogPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNLTIgOSA3IDBNNiA5IDE1IDAiIHN0cm9rZT0iIzY4N2M5MyIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+PC9wYXR0ZXJuPgo8L2RlZnM+CjxwYXRoIGQ9Ik0yMyAxMjZIMzM3VjEzNUgyM1oiIGZpbGw9InVybCgjZ3JhaW4pIi8+CjxwYXRoIGQ9Ik0yMiAxMjZIMzM4IiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4zIi8+CjxwYXRoIGQ9Ik0xMjYgMTI2VjExSDIxNlYxMjZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2VhZjFmZiIvPgo8cGF0aCBkPSJNMjE2IDQySDI3MlY5OEgyMTZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2ZmZWRjZCIvPgo8ZyBmaWxsPSIjMTMyYTQ0IiBmb250LWZhbWlseT0iQ2FtYnJpYSxHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIxNzEiIHk9Ijc4Ij5BPC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iNzkiPkI8L3RleHQ+PC9nPgo8cGF0aCBkPSJNNDUgNjNIMTE1IiBzdHJva2U9IiMyNDU5Y2IiIHN0cm9rZS13aWR0aD0iMy4yIi8+PHBhdGggZD0ibTEwOCA1NiAxNyA3LTE3IDcgMy03WiIgZmlsbD0iIzI0NTljYiIvPgo8dGV4dCB4PSI3MiIgeT0iNTEiIGZpbGw9IiMyNDU5Y2IiIGZvbnQtZmFtaWx5PSJDYW1icmlhLEdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPC9zdmc+Cg==","alt":"A 放在粗糙水平地面上，B 贴在 A 右侧面上，B 的底部离地。水平推力 F 向右作用在 A 上。","choices":["50 N","100 N","120 N","150 N"],"answer":3,"model":"blocks","explanation":[["先隔离 B，找出它不下滑的条件","B 的重力为 10 N。要保持原来的高度，A 对 B 的静摩擦力就必须向上且等于 10 N。设 A 对 B 的水平弹力为 \u003ci>F\u003c/i>\u003csub>N\u003c/sub>，由题意可知最大静摩擦力为 0.5 × \u003ci>F\u003c/i>\u003csub>N\u003c/sub>。","\u003ci>m\u003c/i>₂\u003ci>g\u003c/i> ≤ \u003ci>μ\u003c/i>₁\u003ci>F\u003c/i>\u003csub>N\u003c/sub>，所以 \u003ci>F\u003c/i>\u003csub>N\u003c/sub> ≥ 20 N"],["水平方向的弹力决定加速度","B 水平方向只受 A 对它的弹力。两块始终紧贴，水平加速度相同。根据牛顿第二定律，1 kg 的 B 至少需要 20 m/s² 的水平加速度。","\u003ci>F\u003c/i>\u003csub>N\u003c/sub> = \u003ci>m\u003c/i>₂\u003ci>a\u003c/i>，所以 \u003ci>a\u003c/i> ≥ 20 m/s²"],["再看整体，算出最小推力","B 不下滑时，地面承受两个物块的总重力 50 N，地面滑动摩擦力为 25 N。推力要克服摩擦力，还要使 5 kg 的整体加速。","\u003ci>F\u003c/i> ≥ 25 N + 5 kg × 20 m/s² = 125 N"]],"takeaway":"选 D。推力为 150 N 时，最大静摩擦力为 12.5 N，而平衡 B 的重力只需 10 N。实际静摩擦力为 10 N，所以 B 也不会向上滑。","extra":["B 下滑时，地面摩擦力还是 25 N 吗？","当 20 N \u003c \u003ci>F\u003c/i> \u003c 125 N 时，B 向下加速。A 对 B 的向上摩擦力 \u003ci>f\u003c/i> 小于 10 N，B 对 A 的向下摩擦力也小于 10 N。因此地面滑动摩擦力为 0.5 × (40 N + \u003ci>f\u003c/i>)，小于 25 N。","用水平方向的牛顿第二定律和 \u003ci>f\u003c/i> = \u003ci>μ\u003c/i>₁\u003ci>m\u003c/i>₂\u003ci>a\u003c/i>ₓ 联立，得到 \u003ci>a\u003c/i>ₓ = (\u003ci>F\u003c/i> − 20 N) / (5.25 kg)，B 向下的加速度为 \u003ci>g\u003c/i> − 0.5\u003ci>a\u003c/i>ₓ。以 120 N 为例，向上摩擦力约为 9.52 N，B 在 1 s 内下滑约 23.81 cm。"],"section":"力学","chapter":"牛顿运动定律"}],"topics":{"力学":["运动的描述","相互作用与平衡","牛顿运动定律","曲线运动","万有引力与航天","功与机械能","动量"],"电磁学":["静电场","电路","磁场与带电粒子","电磁感应","交变电流与电磁波"],"振动与波":["机械振动","机械波"],"光学":["几何光学","波动光学"],"热学":["分子动理论与内能","气体与热力学"],"近代物理":["量子与原子结构","原子核","相对论"],"实验与测量":["力学实验","电学实验","测量与数据处理"]},"urls":{"index":"https://cxuxing43-crypto.github.io/physics-lab/?view=index","001":"https://cxuxing43-crypto.github.io/physics-lab/?q=001"}};
+window.labCodes={"index":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAAN3UlEQVR4nO3dwW0kRxBFwaFAB+iC/JD18kMu0ITWVaddFLS5zMeKMICo6enhQ53+2/M8LwBgtz+++gAAwM8JNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/4j7+/Ourj/CtfP7z92uT277f0+c//Xy2nWfb+ad/L9ueZ93nsv9vp9ywASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABICC/h33bHupte7rb9oynn+e2PeZT257nqW3P87bzn/pY9v5Mc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgOv2sOt7q9v2brftT2/bY952nm2mn8+296f++5227fls44YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAfaw+a227ROf2raXXP+89f1s+J3csAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHjZctJ99atu+9W3PH/7LDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwAC7GH/hL1bNu9Jb9tv3rY/Xf/707adhx9zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA6/awp/eJae0Nb3sf6ufna3kfvjc3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAh4e57nq89A2PT+7uk+9Db151PfV66/P/BfbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8P6KO93rPd3Hre8Bnzp9Ptuep/fha5/Pqdu+r/r5p9kv/zE3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Hftp+67fPetjfs+f/a51nfz972Pty2z/1x2fflhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABb8/zvG4yvec6vbdaP/+p2/Zut33ebefZpv58tu2Ln/pc9jynuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwPtXH2C7+t7qtr3kU9P7u/XnM/15tz3/bd9v/fey7fz8mBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLw9z/Mq27aPu20PeJv6PvFt70/9857a9vuqf95t5/9c9v/nlBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/LrNt7/a2Pdppt51n2372tG37x9t+X6fn2fY+bHvftnHDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hva2Pddt+7jbPu+280zbdp76+zz9vm37vHzv39cpN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hT9u293zKvu/3Zk+a//M+nKrvkde5YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0BAfg97ev+1vjd82x7ttj3gbervw7Z99+nzTP/ep932fU1zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA/B72tr3Ybfus9f3XbbZ9v9O27SvXz7/t/1X9PLdxwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAt+d5vvoM38q2vdj6HnB933rb89/2fW17/vX3c9q29/9z2fc1zQ0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAt5fcfW92Nv2jKdtO8+0+ve7bV952rb979veh89l/59PuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4Pe9q2Pdr6Xuy280zbdv768992nm373Lf9v7qNGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MP+xep70tv2cW/7vm47/2227dnX/z98XPZ+umEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwHV72LftrW47//S+b/35bHPb86/vtW/7fZ2qn3+aGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEXLeHXd/P3rb/um3PmNb7s23v+bb3efrzbvu+Ppe9/6fcsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHvYX27bXe3qe6fNv+7z1/d1te8/T71v991i37f2vc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgLfneb76DIRt26s+Nb1vfdvfn3bb+adte3+2/f1t3LABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEg4P0Vt23vtu50L9Y+8fd+n7ftkd/mtr3nU5+XfV43bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Gfum0/dXpveNte7/Tnnd4LP+X7/d62/b/atl/+sez/zzQ3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAi4bg+7vv9a33Od3q+t70/Xn/+2feJtn7f+/pya/n4/4/8PT7lhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIA9bH6r6b3hadv2d6efT/3v1922F37b7/eUGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MNmtW17wNO2nae+Hzxteh96+n3Y9v1uO882btgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQYA/7J+yz/trns23fd9v5p932eadNv2/TfL8tbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PY8z6vMnuv33kuePk99n/i25zPttv8n275f7+ePuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4PGwBu4IYNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0Ar/3+BTN03CXrh2P+AAAAAElFTkSuQmCC","001":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAANtUlEQVR4nO3d0W0rRxBFQcpQAkrBeTh65+EUFMI6BGEhzmMfdlUAwnC44sF+3Y/ruh4AwGx/vfoAAMDPBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3Fff//z6iO8le///j16/3f//rTnYdr9bLv/u9wnf/L5P80bNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97C37aHW94lP2/b9Ttt73nb/0/bI3f9784YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAev2sOt70tP2bk/vMU+7n2nPw+k95vr3VT/PadOe5233f5c3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAiwh82vTNtLnnae06adZ9ue97bvi9fyhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQAB9rD5FfvErzVt//v0eU7vZ981bW+b9+YNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALsYb94T5fX2rZnPO15nra3Xb/Pbeffxhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABKzbw562p7vtPk/vH/v7z+X+X3s/d/l9e2/esAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDg47quV5+BsNP7u6f3g6eZtmc8bb952nnu2vY881zesAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASAgv4d9ek932j5ufS952n2eNu372ub08zltn7t+nm2/D3d5wwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAz8cy0/aJp+2/TrufbfdfP/+252ca+9nvzRs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABOT3sE/vDW/boz399+ufd5pp92k/u8Weeos3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP22OeZto+cf37mnae+v3X97zrpv0+bLv/u7xhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQEB+D3vanus09T3g+vc17fz17/fu+eu/D9P2wqf5iv++3eUNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALye9jTTNuvnXaeu6adf9vnre9J33X689a/37vq/y/TeMMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgI/ruh5l0/ZWt+0B1/d6T6t/3vr/V/15rv+e3DXt+Z/GGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE5PewT9u2B7zt8941bZ942ueddp676uc/rf7/W+cNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3H2Vp97P3dN29u+a9p57A2/9j7v2vb8TPu823jDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8HnZ9P3jbXvXp+6w/P9Oez/rzXz9Pnd+f5/KGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5PWzee7952j7xtPNPu/9p+9zTzn/X3fNP27Ofdp46b9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQsG4Pe9ue7rR94m2m3c+0fe5p6ue3V/3evGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwMd1XY9N6vvWd/m8r7Vtn3jbnvS2//dpz+fXst9zb9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PmIq+/vnjZt//X0fq093dfe/13T9pjtPb/370+dN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hn95bPb0fbM/7ve9n2r7yXfaz+c3zVv//ncYbNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97Dr+76n1c+/ba+6vh887T5Pm3ae07b9fk7jDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPq7repTZZ33u/dxl7/a593/6Pqftbdefn2n3Oc3pPfjv+PNzlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPh8xG3bQ71r2r7ytvNs2y8/ff76/Wx73ur3M403bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP23Otm7aXPO08p237vNP2rev3U9/znvZ5p/GGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5Pey7tu2nTtv33bbXe9q080zbn552P/Xfq/p++few+7zLGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAErNvDru/pTttznbZfO22vd5v693ta/fzbvq9pvGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgD1sfqW+d3t63/r0PvRpztMy7Xmb9vzUecMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAHvY/FF393Gn7W2fPs+0z7ttv/k03+9zv9/v+PNwlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACLCH/YNte6v1fev6eU6zx/za52fa83n6/Kef/69le+resAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBg3R72tj3g07btSdtLbt3ntn3lbff5Pez+T/OGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAEf13W9+gwAwA+8YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA8Bjvv8B/9fTlWnhWLYAAAAASUVORK5CYII="};
+window.labModels={};
+'use strict';
+window.labModels["blocks"]=function({$,icon,q,reset}){
+const fmt = n => Number(n.toFixed(2)).toString();
+const H = 0.5, mA = 4, mB = 1, g = 10, mu = 0.5, muFloor = 0.5;
+const weight = mB*g, M = mA+mB, threshold = M*(g/mu + muFloor*g);
+function solve(F) {
+  const hold = F >= threshold;
+  const ax = hold ? (F-muFloor*M*g)/M :
+    Math.max(0,(F-muFloor*mA*g)/(M+mu*muFloor*mB));
+  const N = mB*ax, cap = mu*N;
+  const f = hold ? weight : cap;
+  const ground = ax > 0 ? muFloor*(mA*g+f) : F;
+  const ay = hold ? 0 : g-f/mB;
+  const hit = ay > 0 ? Math.sqrt(2*H/ay) : Infinity;
+  return {F,ax,ay,N,f,ground,cap,hit,end:Math.min(hit,1),
+    mode: F === threshold ? 'edge' : hold ? 'hold' : 'slide'};
+}
+let trial = solve(150), t = 0, playing = false, prev = 0, request = 0;
+const ink = '#142c42', blue = '#2255ce', orange = '#bd4a12', teal = '#00786b', muted = '#536e81';
+function line(x,y,X,Y,color,thick=1,extra=''){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+thick+'" '+extra+'/>';
+}
+function word(x,y,s,size=14,fill=ink,anchor='start',weight=500,other=''){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+weight+'" '+other+'>'+s+'</text>';
+}
+function box(x,y,w,h,fill,stroke='none',radius=0,extra=''){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" rx="'+radius+'" '+extra+'/>';
+}
+function dot(x,y,r,fill){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+}
+function arrow(x,y,X,Y,color,width=3,head=10){
+  const len = Math.hypot(X-x,Y-y);
+  if(len<0.001) return '';
+  const k = Math.min(head,len*.75), dx = (X-x)/len, dy = (Y-y)/len;
+  const u = X-k*dx, v = Y-k*dy;
+  return line(x,y,u+dx*k*.2,v+dy*k*.2,color,Math.min(width,k))+
+    '<path d="M'+X+' '+Y+'L'+(u-dy*k*.54)+' '+(v+dx*k*.54)+'L'+(u+dy*k*.54)+' '+(v-dx*k*.54)+'Z" fill="'+color+'"/>';
+}
+
+const lab=$('lab');
+lab.innerHTML='<div class="line lab-title"><h2>'+icon('lab')+'动态实验</h2><label class="switch"><input type="checkbox" id="forces" checked><span></span>显示 B 的受力</label></div>'+
+'<div class="scene"><svg id="motion" role="img"></svg><span id="state" role="status"></span></div>'+
+'<div class="player"><button id="play" aria-label="播放">'+icon('play')+'</button><button class="icon" id="again" aria-label="回到起点" title="回到起点">'+icon('back')+'</button><input type="range" id="time" min="0" max="1000" step="1" value="0" aria-label="时间进度"><span id="timer">0.00 s</span><select id="speed" aria-label="播放速度"><option value="0.1">0.1×</option><option value="0.2" selected>0.2×</option><option value="0.5">0.5×</option><option value="1">1×</option></select></div>'+
+'<div class="loadRow"><label for="force">水平推力 <i>F</i></label><output id="value" for="force"></output><button id="critical">试试临界值</button></div>'+
+'<div class="adjust"><button id="less" aria-label="减小一牛">−</button><div class="rail"><input id="force" type="range" min="0" max="180" step="1" value="150" aria-label="水平推力，单位牛顿"><div class="scale"><span>0 N</span><span>90 N</span><span>180 N</span></div></div><button id="more" aria-label="增加一牛">+</button></div>'+
+'<dl class="stats"><div><dt>水平加速度</dt><dd id="ax"></dd></div><div><dt>最大静摩擦力</dt><dd id="cap"></dd></div><div><dt>实际摩擦力</dt><dd id="actual"></dd></div><div><dt>B 下滑距离</dt><dd id="drop"></dd></div></dl>'+
+'<details class="setting"><summary>实验条件与实时受力</summary><p id="note"></p><p>物块从静止开始，每次改变推力都会重新计时。假设 B 底边初始离地 0.50 m，镜头跟随物块。演示至 1 s 或首次触地，受力显示触地前的值。忽略物块转动和空气阻力。</p></details>';
+const scene=$('motion');
+let layout;
+function buildScene(){
+ const w=scene.clientWidth,h=scene.clientHeight;
+ if(!w||!h)return;
+ scene.setAttribute('viewBox','0 0 '+w+' '+h);
+ const {F,N,f,ay,mode}=trial, small=w<490, tiny=w<365, forces=$('forces').checked;
+ const ground=h-32, ah=Math.min(ground-48,215,w*.49);
+ const scale=ah/1.12, b=scale*.38, zero=ground-H*scale, cy=zero-b/2;
+ const left=Math.min(w*.255,162), aw=Math.min(ah*.7,w-left-b-111);
+ const center=left+aw+b/2, unit=Math.min(5.6,(w-center-17)/31);
+ const space=forces?Math.max(31*unit,(small?109:151)+b/2):b/2+22;
+ const travel=Math.max(5,w-center-space-12);
+ const fs=small?12:14;
+ layout={w,ground,scale,zero,cy,travel,left,center,small};
+ scene.setAttribute('aria-label','推力 '+F+' 牛向右，B 受到向右的弹力 '+fmt(N)+' 牛、向上摩擦力 '+fmt(f)+' 牛和向下重力 10 牛。');
+ let v='<defs><linearGradient id="skyA" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#609bfd"/><stop offset="1" stop-color="#346adf"/></linearGradient><linearGradient id="goldB" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#ffcf73"/><stop offset="1" stop-color="#ffab3f"/></linearGradient></defs>';
+ v+=box(0,ground,w,32,'#e6edf7')+'<g id="ruler"></g>'+line(0,ground,w,ground,'#59708f',1.8);
+ v+=word(w-14,26,'',fs,muted,'end',500,'id="pos"');
+ v+='<g id="pair">';
+ const yA=ground-ah;
+ v+=box(left,yA,aw,ah,'url(#skyA)','#2454ba',4,'stroke-width="1.5"');
+ v+=box(left+3,yA+3,aw-6,ah-6,'none','#c4ddff',2,'opacity=".5"')+line(left+aw-3,yA+3,left+aw-3,ground-3,'#2a5cbd',3);
+ v+=word(left+aw/2,yA+ah*.49,'A',small?24:32,'#fff','middle',700)+word(left+aw/2,yA+ah*.49+23,'4 kg',small?14:16,'#f5f8ff','middle',550);
+ const py=yA+ah*.48, fl=(left-9)*(.28+.72*F/180);
+ if(F>0)v+=arrow(left-fl,py,left-2,py,blue,3.8,12);
+ v+=word(left-9,py-12,'F = '+F+' N',tiny?12:small?14:17,blue,'end',650);
+ v+='<g id="ghost">'+box(left+aw,zero-b,b,b,'none','#b56c26',2,'stroke-dasharray="5 4"')+line(left+aw-10,zero,left+aw+b+5,zero,'#a86227',1,'stroke-dasharray="4 3"')+'</g>';
+ v+='<g id="blockB">'+box(left+aw,zero-b,b,b,'url(#goldB)','#bf6918',3,'stroke-width="1.5"')+box(left+aw+2,zero-b+2,b-4,b-4,'none','#ffe6ae',2);
+ if(forces){
+  const lp=center+b/2+9, outline='paint-order="stroke" stroke="#f4f8ff" stroke-width="3" stroke-linejoin="round"';
+  v+=word(center-b*.26,cy+5,'B',small?15:20,'#632e09','middle',700);
+  v+=arrow(center,cy,center+unit*N,cy,blue,3,10)+arrow(center,cy,center,cy+unit*10,orange,3,10)+arrow(center,cy,center,cy-unit*f,teal,3,10)+dot(center,cy,3.5,ink);
+  const ft=!N||small?'摩擦力':ay?'滑动摩擦力':'静摩擦力';
+  v+=word(lp,cy-40,ft+' '+fmt(f)+' N',fs,teal,'start',600,outline)+word(lp,cy-9,'弹力 '+fmt(N)+' N',fs,blue,'start',600,outline);
+  v+=word(lp,cy+36,'重力 10 N',fs,orange,'start',600,outline+' id="weight"');
+ }else{
+  v+=word(center,cy-1,'B',small?17:22,'#633210','middle',700)+word(center,cy+(tiny?15:19),'1 kg',small?12:14,'#633210','middle',600);
+ }
+ v+='</g></g>';scene.innerHTML=v;
+ draw();
+}
+function stat(id,v,unit){$(id).innerHTML=v+' <small>'+unit+'</small>'}
+function draw(){
+ if(!layout)return;
+ const {w,scale,ground,cy,travel,left,small}=layout;
+ const x=trial.ax*t*t/2,d=Math.min(H,trial.ay*t*t/2),advance=travel*(1-Math.exp(-x*scale/travel)),pan=x*scale-advance;
+ $('pair').setAttribute('transform','translate('+advance+' 0)');
+ $('blockB').setAttribute('transform','translate(0 '+(d*scale)+')');
+ $('ghost').setAttribute('opacity',d>.01?'.8':'0');
+ if($('weight'))$('weight').setAttribute('y',Math.min(cy+36,ground-7-d*scale));
+ $('pos').textContent='水平位移 '+x.toFixed(2)+' m';
+ let ruler='';
+ for(let i=-(pan%13);i<w+13;i+=13)ruler+=line(i,ground+1,i-9,ground+10,'#a8bad2');
+ for(let i=Math.ceil((pan-left)*2/scale);i<=(w+pan-left)*2/scale;i++){
+   const px=left-pan+i*scale/2;
+   ruler+=line(px,ground+11,px,ground+18,'#748daa');
+   if(i>=0&&px>19&&px<w-19) ruler+=word(px,ground+28,(i/2)+' m',12,muted,'middle');
+ }
+ $('ruler').innerHTML=ruler;
+ stat('drop',(100*d).toFixed(2),'cm');
+ $('timer').textContent=t.toFixed(2)+' s';
+ $('time').value=Math.round(1000*t/trial.end);
+ $('time').setAttribute('aria-valuetext',t.toFixed(2)+' 秒');
+ $('time').style.setProperty('--fill',(100*t/trial.end)+'%');
+ const status=t>=trial.hit?'B 刚触地':trial.mode==='edge'?'恰好不下滑':trial.mode==='hold'?'B 不下滑':trial.ax?'B 下滑':'B 自由下落';
+ if($('state').textContent!==status)$('state').textContent=status;
+}
+function button(){
+ const label=playing?'暂停':t>=trial.end?'重播':t>0?'继续':'播放';
+ $('play').innerHTML=icon(playing?'pause':t>=trial.end?'back':'play');
+ $('play').setAttribute('aria-label',label);$('play').title=label;
+}
+function pause(){cancelAnimationFrame(request);playing=false;button()}
+function step(now){
+ if(!playing)return;
+ t=Math.min(trial.end,t+Math.max(0,now-prev)/1000*Number($('speed').value));prev=now;draw();
+ if(t>=trial.end)pause();else request=requestAnimationFrame(step);
+}
+function play(){
+ if(t>=trial.end)t=0;playing=true;prev=performance.now();button();draw();
+ request=requestAnimationFrame(step);
+}
+function choose(n,run=false){
+ pause();t=0;trial=solve(Math.max(0,Math.min(180,Math.round(n))));
+ const {F,ax,ay,cap,f,ground,mode,N}=trial;
+ lab.dataset.state=mode;
+ $('value').textContent=F+' N';$('force').value=F;$('force').style.setProperty('--fill',F/1.8+'%');
+ $('force').setAttribute('aria-valuetext',F+' 牛顿');
+ $('less').disabled=!F;$('more').disabled=F===180;
+ stat('ax',fmt(ax),'m/s²');stat('cap',fmt(cap),'N');stat('actual',fmt(f),'N');
+ $('note').textContent='B 受到的水平弹力为 '+fmt(N)+' N，向下的加速度为 '+fmt(ay)+' m/s²。地面对 A 的摩擦力大小为 '+fmt(ground)+' N。'+(ax===0?'A 静止，B 自由下落。':mode==='hold'?'静摩擦力只需平衡 B 的重力。':mode==='edge'?'静摩擦力恰好达到上限。':'B 沿 A 的侧壁向下滑动。');
+ button();buildScene();
+ if(run&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+$('forces').onchange=buildScene;
+$('force').oninput=e=>{reset();choose(+e.target.value)};
+$('less').onclick=()=>{reset();choose(trial.F-1)};
+$('more').onclick=()=>{reset();choose(trial.F+1)};
+$('critical').onclick=()=>{reset();choose(threshold,true)};
+$('time').oninput=e=>{pause();t=trial.end*(Number(e.target.value)/1000);button();draw()};
+$('play').onclick=()=>playing?pause():play();
+$('again').onclick=()=>{pause();t=0;draw();button()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+new ResizeObserver(buildScene).observe(scene);
+choose(150);
+return {pick(i){
+ if(matchMedia('(max-width:860px)').matches&&scene.getBoundingClientRect().bottom>innerHeight){
+   $('options').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }
+ choose(parseFloat(q.choices[i]),true);
+}};
+};
+
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s);
+const {items,topics,urls}=window.BANK;
+const words=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const icons={
+  book:'<path d="M12 6C8 3 4 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-2-1-6-2-10 1v14"/>',
+  layers:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+  lab:'<path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15c4-3 6 2 10 0"/>',
+  share:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h2v2h-2zM20 14h1v4h-3v3h-4v-1m7 1h-.1"/>',
+  pen:'<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 11l9-9 3 3-9 9-4 1z"/>',
+  bulb:'<path d="M9 17h6m-6 3h6m-5 2h4M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/>',
+  print:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zm11-2h1"/>',
+  tick:'<path d="m5 12 4 4L19 6"/>',
+  back:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1.1 7.5"/>',
+  play:'<path d="M7 4v16l13-8z" fill="currentColor" stroke-width="1.2"/>',
+  pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>'
+};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[k]+'</svg>';
+const params=new URLSearchParams(location.search);
+const id=params.get('q');
+const isIndex=params.get('view')==='index'||(id&&!items.some(q=>q.id===id));
+const q=items.find(q=>q.id===id)||items[0];
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const key=isIndex?'index':q.id;
+const title=isIndex?'知识目录':q.title;
+document.title=title+' · 高中物理动态实验室';
+$('share').innerHTML=icon('share')+'<span>'+(isIndex?'分享目录':'分享本题')+'</span>';
+$('share').setAttribute('aria-label',isIndex?'分享目录':'分享本题');
+$('catalog-link').insertAdjacentHTML('afterbegin',icon('book'));
+$('experiment-link').insertAdjacentHTML('afterbegin',icon('lab'));
+$(isIndex?'catalog-link':'experiment-link').setAttribute('aria-current','page');
+$('experiment-link').href='?q='+q.id;
+$('close').onclick=()=>$('share-dialog').close();
+$('share-dialog').onclick=e=>{if(e.target===$('share-dialog')&&e.target.getBoundingClientRect().width<Math.abs(e.clientX-innerWidth/2)*2)e.target.close()};
+$('share').onclick=()=>{
+ $('address').value=urls[key];
+ $('shared-title').textContent=title;
+ $('copy-info').textContent='';
+ $('qr').src=window.labCodes[key];
+ $('download').href=$('qr').src;
+ $('download').download=(isIndex?'高中物理目录':'物理实验'+q.id)+'-二维码.png';
+ $('share-dialog').showModal();
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(urls[key]);$('copy-info').textContent='已复制链接'}
+ catch{$('address').select();$('copy-info').textContent='请复制上方已选中的网址'}
+};
+function index(){
+ $('main').innerHTML='<section class="directory"><div class="dirhead"><div><div class="trail">高中物理动态实验室</div><h1>知识目录</h1></div><label class="search">'+icon('search')+'<input id="search" type="search" aria-label="搜索题目或知识点" placeholder="搜索题目、知识点或题号"></label></div><div class="filter" id="filter" role="group" aria-label="按知识板块筛选"></div><p id="count" role="status"></p><div id="matches"></div></section>';
+ const areas=Object.keys(topics);
+ let section=areas.includes(params.get('section'))?params.get('section'):'全部';
+ $('search').value=params.get('s')||'';
+ function update(updateUrl=true){
+   const raw=$('search').value.trim();
+   const tokens=raw.toLowerCase().split(/\s+/);
+   const show=items.filter(item=>{
+     const search=[item.id,item.section,item.chapter,item.title,words(item.question),...item.tags].join(' ').toLowerCase();
+     return (section==='全部'||item.section===section)&&tokens.every(word=>search.includes(word));
+   });
+   $('count').textContent='共 '+show.length+' 道习题';
+   for(const btn of $('filter').children) btn.setAttribute('aria-pressed',String(btn.dataset.name===section));
+   let out='';
+   for(const area of areas){
+     const current=show.filter(it=>it.section===area);
+     if(!current.length) continue;
+     for(const topic of topics[area]){
+       const group=current.filter(item=>item.chapter===topic);
+       if(!group.length)continue;
+       out+='<section class="group"><h2>'+icon('layers')+area+'<span>/</span>'+topic+'</h2>';
+       for(const item of group){
+         out+='<a class="record" href="?q='+item.id+'"><img alt="" src="'+item.figure+'"><div><div class="small">第 '+Number(item.id)+' 题 · 单选题</div><h3>'+item.title+'</h3><p>'+item.tags.join('　')+'</p></div><span class="enter">进入实验</span></a>';
+       }
+       out+='</section>';
+     }
+   }
+   if(!out)out='<div class="empty"><h2>'+(raw?'没有匹配的题目':'该板块暂未收录习题')+'</h2><p>'+(raw?'可以试试题号或更短的关键词。':topics[section].join(' · '))+'</p><button class="blue" id="clear">查看全部习题</button></div>';
+   $('matches').innerHTML=out;
+   if($('clear'))$('clear').onclick=()=>{section='全部';$('search').value='';update()};
+   if(updateUrl&&/^https?:$/.test(location.protocol)){
+     const next=new URLSearchParams({view:'index'});
+     if(section!=='全部')next.set('section',section);
+     if(raw)next.set('s',raw);
+     history.replaceState(null,'','?'+next.toString());
+   }
+ }
+ for(const name of ['全部',...areas]){
+   const btn=document.createElement('button');btn.textContent=name;btn.dataset.name=name;
+   btn.onclick=()=>{section=name;update()};$('filter').append(btn);
+ }
+ $('search').oninput=()=>update();update(false);
+}
+function lesson(){
+  $('main').innerHTML='<div class="trail"><a href="?view=index">知识目录</a><span>/</span><a href="?view=index&section='+encodeURIComponent(q.section)+'">'+q.section+'</a><span>/</span>'+q.chapter+'</div>'+
+  '<div class="headline"><h1>'+q.title+'</h1><button id="print" class="quiet">'+icon('print')+'打印题目</button></div>'+
+  '<div class="workspace"><section class="paper"><div class="line"><h2>'+icon('pen')+'题目</h2><span class="label">单选题</span></div>'+
+  '<p class="question">'+q.question+'</p><img class="diagram" src="'+q.figure+'" alt="'+q.alt+'">'+
+  '<div id="options" role="group" aria-label="选择一个答案">'+q.choices.map((c,i)=>'<button data-answer="'+i+'" aria-pressed="false"><span>'+letters[i]+'</span>'+c+'</button>').join('')+'</div>'+
+  '<p id="result" role="status">选择一个选项，观察实验中的变化。</p></section>'+
+  '<section class="lab" id="lab" aria-label="动态实验"></section></div>'+
+  '<details class="solutions" id="solution"><summary><h2>'+icon('bulb')+'解题思路与推导</h2><span class="expand"></span></summary>'+
+  '<div class="answer"><div class="solution-top"><b>答案　'+letters[q.answer]+'　'+q.choices[q.answer]+'</b><span>'+q.tags.join('　')+'</span></div>'+
+  '<div class="steps">'+q.explanation.map(e=>'<article><h3>'+e[0]+'</h3><p>'+e[1]+'</p><div class="formula">'+e[2]+'</div></article>').join('')+'</div><p class="take">'+q.takeaway+'</p>'+
+  (q.extra?'<details class="extend"><summary>'+q.extra[0]+'</summary>'+q.extra.slice(1).map(p=>'<p>'+p+'</p>').join('')+'</details>':'')+'</div></details>';
+  $('print').onclick=()=>window.print();
+  const options=Array.from($('options').children);
+  let controller;
+  function mark(i){
+    options.forEach((b,n)=>{b.setAttribute('aria-pressed',n===i);b.className=n===i?(i===q.answer?'right':'wrong'):''});
+    $('result').className=i<0?'':i===q.answer?'right':'wrong';
+    $('result').textContent=i<0?'选择一个选项，观察实验中的变化。':i===q.answer?'选对了！'+letters[i]+' 项符合条件。':'再试一次。'+letters[i]+' 项不满足题设条件。';
+  }
+  options.forEach((b,i)=>b.onclick=()=>{mark(i);controller?.pick(i)});
+  controller=window.labModels[q.model]({$,icon,q,reset:()=>mark(-1)});
+}
+if(isIndex)index();else lesson();
+})();
+
+</script></body></html>
