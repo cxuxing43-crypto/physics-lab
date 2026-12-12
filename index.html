@@ -52,12 +52,12 @@ i,.formula{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
 #options{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;scroll-margin-top:12px}
 .math{white-space:nowrap}
 #options button{border:1px solid #d6dfed;min-height:50px;gap:12px;border-radius:11px;justify-content:flex-start;padding:9px 15px;font-weight:550;font-size:1.02rem}
-#options button span{display:grid;place-items:center;height:25px;width:25px;background:#f0f4fa;color:#405577;border-radius:7px;font-size:.875rem;font-weight:650}
+#options button .letter{display:grid;place-items:center;height:25px;width:25px;flex:none;background:#f0f4fa;color:#405577;border-radius:7px;font-size:.875rem;font-weight:650}
 #options button:hover,.adjust button:hover,.filter button:hover,#critical:hover{border-color:#8babf4;color:#174fc8;background:#f3f7ff}
 #options button.right{background:#eefbf7;border-color:#55bda6;color:var(--green)}
 #options button.wrong{background:#fff5ef;border-color:#f8ab76;color:var(--orange)}
-#options .right span{background:#07836b;color:white}
-#options .wrong span{background:#c4531b;color:white}
+#options .right .letter{background:#07836b;color:white}
+#options .wrong .letter{background:#c4531b;color:white}
 #result{font-size:.875rem;color:var(--sub);margin-top:13px;text-align:center}
 #result.right{color:var(--green)}
 #result.wrong{color:var(--orange)}
@@ -119,6 +119,8 @@ summary::-webkit-details-marker{display:none}
 h3{font-size:1.075rem}
 .steps p,.take,.extend p{color:#364d69;margin-top:9px;line-height:1.8}
 .formula{font-size:1.06rem;margin-top:9px;color:#1749ac}
+.formula .ratio{display:inline-grid;grid-template-columns:auto;vertical-align:middle;line-height:1.4;text-align:center;margin:4px 2px}
+.ratio>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
 .take{border-radius:10px;background:var(--wash);padding:12px 16px}
 .extend{margin-top:16px}
 .extend summary{display:flex;align-items:center;justify-content:space-between;color:#274269;font-weight:600}
@@ -192,7 +194,81 @@ dialog::backdrop{background:#091b3966}
  :root{background:white;color:black}.top,.lab,.solutions,.quiet,#result,.trail{display:none!important}
  .wrap{width:100%;max-width:100%;padding:0}.workspace{display:block}.paper{box-shadow:none;border:0;padding:0;display:flex}
  .diagram{height:165px;min-height:165px;flex:auto}.question{font-size:13pt!important}#options{grid-template-columns:repeat(4,1fr)}
- #options button{background:white!important;color:black!important;border-color:#bbb!important}#options button span{background:white!important;color:black!important}
+ #options button{background:white!important;color:black!important;border-color:#bbb!important}#options button .letter{background:white!important;color:black!important}
+}
+.long-paper .diagram{width:100%;max-width:430px;max-height:185px;min-height:0;flex:0 0 auto;margin:12px auto 17px}
+.long-paper #options{grid-template-columns:1fr;gap:8px}
+.long-paper #options button{min-height:45px;font-size:.97rem;padding:8px 11px;text-align:left}
+.long-paper #result{text-align:left}
+.long-paper .line{column-gap:6px;flex-wrap:wrap}
+.long-paper .small{font-size:.82rem}
+@media(max-width:860px){.long-paper .diagram{margin:0 auto}}
+@media print{.long-paper #options{grid-template-columns:1fr 1fr}.long-paper .diagram{height:177px}}
+
+/* 滑块与木板：两个速度用同一标尺，力按另一标尺绘制。 */
+.plank-lab{container-type:inline-size}
+.plank-lab .scene{margin-top:12px}
+.plank-lab #motion{height:264px}
+.plank-lab #motion text,.plank-lab #pl-graph text{user-select:none}
+.plank-lab #state{top:8px;left:10px;padding:3px 9px;font-size:.8rem}
+.plank-lab #pl-slip{position:absolute;top:10px;right:12px;color:#485f78;font-size:.82rem}
+.pl-legend,.pl-load,.pl-snaps,.pl-keys,.pl-legend span,.pl-keys span{display:flex;align-items:center}
+.pl-legend{gap:15px;font-size:.85rem;color:#3d5473}
+.pl-legend span,.pl-keys span{gap:6px}
+.pl-legend span:before{content:"";width:15px;height:4px;background:#2057cb;border-radius:4px}
+.pl-legend .pl-f:before{background:#c3510b}
+.pl-legend .pl-p:before{background:#7442bb}
+.pl-load{justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pl-load label{font-weight:550;white-space:nowrap}
+.pl-load #value{margin-left:5px;color:#6740aa;font-size:1.15rem}
+.pl-snaps{gap:7px}
+.pl-snaps button,.pl-snaps #critical{border-radius:8px;border:1px solid #d6e0f1;padding:6px 12px;background:white;color:#435777;font-size:.88rem;font-weight:550}
+.pl-snaps button:hover,.pl-snaps #critical:hover{border-color:#8da9ec;background:#f4f7fe}
+.pl-snaps button[aria-pressed=true],.pl-snaps #critical[aria-pressed=true]{border-color:#9fbafa;color:#174abd;background:#eaf0ff}
+.plank-lab .player{padding:10px 0 12px}
+.plank-lab #force{flex:1;touch-action:pan-y}
+.pl-monitor{display:grid;grid-template-columns:1fr minmax(119px,27%);align-items:center;gap:18px;margin-top:12px}
+.pl-plot{min-width:0}
+.pl-keys{gap:14px;color:var(--sub);font-size:.84rem}
+.pl-keys span:first-child{margin-right:auto;color:#294160;font-size:.94rem;font-weight:650}
+.pl-keys span+span:before{content:"";width:16px;border-top:3px solid #2057cb}
+.pl-keys span:last-child:before{border-top:3px dashed #087865}
+#pl-graph{width:100%;height:180px;display:block;touch-action:pan-y;cursor:crosshair}
+.pl-readings{background:#f5f8fd;border-radius:12px;display:grid;padding:9px 15px}
+.pl-readings div{padding:5px 0}
+.pl-readings div+div{border-top:1px solid #e1e9f4}
+.pl-readings dt{font-size:.81rem;color:#526780}
+.pl-readings dd{color:#2057cb;font-size:1.04rem;font-weight:650;white-space:nowrap}
+.pl-readings #pl-block-a{color:#087865}
+.pl-readings #pl-friction{color:#ae4609}
+#pl-observe{margin-top:9px;min-height:4.5em;border-radius:10px;background:#eff5ff;padding:9px 13px;font-size:.9rem;line-height:1.65;color:#264875}
+.plank-lab .setting{margin-top:8px}
+@container(max-width:460px){
+ .pl-monitor{grid-template-columns:1fr;gap:6px}
+ .pl-readings{grid-template-columns:repeat(3,1fr);text-align:center;padding:9px 0}
+ .pl-readings div{padding:0}
+ .pl-readings div+div{border-left:1px solid #e1e9f4;border-top:0}
+ .pl-readings dd{font-size:clamp(.775rem,4.25cqw,.975rem)}
+ .pl-readings dt{font-size:.75rem}
+ .pl-legend{gap:9px;font-size:.79rem}
+ .pl-legend span,.pl-keys span{gap:4px}
+ .pl-legend span:before{width:10px}
+ .pl-snaps{gap:5px}
+ .pl-snaps button,.pl-snaps #critical{font-size:.83rem;padding:6px 9px;min-height:37px}
+ .plank-lab .player{gap:7px}
+ .plank-lab .player select{font-size:.8rem;padding-inline:6px 20px;background-position:right 5px center}
+ .plank-lab #timer{min-width:40px;font-size:.81rem}
+ .pl-load #value{font-size:1rem;margin-left:1px}
+ .pl-load label{font-size:.9rem}
+}
+@container(max-width:324px){
+ .pl-snaps{width:100%;justify-content:space-between}
+ .pl-snaps button,.pl-snaps #critical{flex:1;margin:0;padding-inline:4px}
+ .pl-top{gap:4px}.pl-top .ico{display:none}
+ .pl-legend{gap:7px}
+ .pl-keys{gap:8px}
+ .pl-keys span:first-child{font-size:.86rem}
+ .plank-lab #state,.plank-lab #pl-slip{font-size:.75rem}
 }
 </style>
 
@@ -216,8 +292,8 @@ dialog::backdrop{background:#091b3966}
  <div id="copy-info" role="status"></div>
 </dialog>
 <script>
-window.BANK={"items":[{"id":"001","title":"多大的推力能让 B 不下滑？","tags":["水平推力","静摩擦力","连接体","整体法与隔离法","临界条件"],"question":"如图所示，物块 A、B 的质量分别为 \u003cspan class='math'>\u003ci>m\u003c/i>₁ = 4 kg\u003c/span>、\u003cspan class='math'>\u003ci>m\u003c/i>₂ = 1 kg\u003c/span>。A、B 间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₁ = 0.5\u003c/span>，A 与水平地面间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₂ = 0.5\u003c/span>。设最大静摩擦力与滑动摩擦力大小相等，\u003ci>g\u003c/i> 取 \u003cspan class='math'>10 m/s²\u003c/span>。\u003cbr>在水平力 \u003ci>F\u003c/i> 的推动下，要使 A、B 一起运动且 B 不下滑，则力 \u003ci>F\u003c/i> 的大小可能是（　）。","figure":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTQ2IiBmaWxsPSJub25lIj4KPHRpdGxlPuawtOW5s+WKm+S9nOeUqOS4i+eahOS4pOS4queJqeWdlzwvdGl0bGU+CjxkZWZzPgogPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNLTIgOSA3IDBNNiA5IDE1IDAiIHN0cm9rZT0iIzY4N2M5MyIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+PC9wYXR0ZXJuPgo8L2RlZnM+CjxwYXRoIGQ9Ik0yMyAxMjZIMzM3VjEzNUgyM1oiIGZpbGw9InVybCgjZ3JhaW4pIi8+CjxwYXRoIGQ9Ik0yMiAxMjZIMzM4IiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4zIi8+CjxwYXRoIGQ9Ik0xMjYgMTI2VjExSDIxNlYxMjZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2VhZjFmZiIvPgo8cGF0aCBkPSJNMjE2IDQySDI3MlY5OEgyMTZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2ZmZWRjZCIvPgo8ZyBmaWxsPSIjMTMyYTQ0IiBmb250LWZhbWlseT0iQ2FtYnJpYSxHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIxNzEiIHk9Ijc4Ij5BPC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iNzkiPkI8L3RleHQ+PC9nPgo8cGF0aCBkPSJNNDUgNjNIMTE1IiBzdHJva2U9IiMyNDU5Y2IiIHN0cm9rZS13aWR0aD0iMy4yIi8+PHBhdGggZD0ibTEwOCA1NiAxNyA3LTE3IDcgMy03WiIgZmlsbD0iIzI0NTljYiIvPgo8dGV4dCB4PSI3MiIgeT0iNTEiIGZpbGw9IiMyNDU5Y2IiIGZvbnQtZmFtaWx5PSJDYW1icmlhLEdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPC9zdmc+Cg==","alt":"A 放在粗糙水平地面上，B 贴在 A 右侧面上，B 的底部离地。水平推力 F 向右作用在 A 上。","choices":["50 N","100 N","120 N","150 N"],"answer":3,"model":"blocks","explanation":[["先隔离 B，找出它不下滑的条件","B 的重力为 10 N。要保持原来的高度，A 对 B 的静摩擦力就必须向上且等于 10 N。设 A 对 B 的水平弹力为 \u003ci>F\u003c/i>\u003csub>N\u003c/sub>，由题意可知最大静摩擦力为 0.5 × \u003ci>F\u003c/i>\u003csub>N\u003c/sub>。","\u003ci>m\u003c/i>₂\u003ci>g\u003c/i> ≤ \u003ci>μ\u003c/i>₁\u003ci>F\u003c/i>\u003csub>N\u003c/sub>，所以 \u003ci>F\u003c/i>\u003csub>N\u003c/sub> ≥ 20 N"],["水平方向的弹力决定加速度","B 水平方向只受 A 对它的弹力。两块始终紧贴，水平加速度相同。根据牛顿第二定律，1 kg 的 B 至少需要 20 m/s² 的水平加速度。","\u003ci>F\u003c/i>\u003csub>N\u003c/sub> = \u003ci>m\u003c/i>₂\u003ci>a\u003c/i>，所以 \u003ci>a\u003c/i> ≥ 20 m/s²"],["再看整体，算出最小推力","B 不下滑时，地面承受两个物块的总重力 50 N，地面滑动摩擦力为 25 N。推力要克服摩擦力，还要使 5 kg 的整体加速。","\u003ci>F\u003c/i> ≥ 25 N + 5 kg × 20 m/s² = 125 N"]],"takeaway":"选 D。推力为 150 N 时，最大静摩擦力为 12.5 N，而平衡 B 的重力只需 10 N。实际静摩擦力为 10 N，所以 B 也不会向上滑。","extra":["B 下滑时，地面摩擦力还是 25 N 吗？","当 20 N \u003c \u003ci>F\u003c/i> \u003c 125 N 时，B 向下加速。A 对 B 的向上摩擦力 \u003ci>f\u003c/i> 小于 10 N，B 对 A 的向下摩擦力也小于 10 N。因此地面滑动摩擦力为 0.5 × (40 N + \u003ci>f\u003c/i>)，小于 25 N。","用水平方向的牛顿第二定律和 \u003ci>f\u003c/i> = \u003ci>μ\u003c/i>₁\u003ci>m\u003c/i>₂\u003ci>a\u003c/i>ₓ 联立，得到 \u003ci>a\u003c/i>ₓ = (\u003ci>F\u003c/i> − 20 N) / (5.25 kg)，B 向下的加速度为 \u003ci>g\u003c/i> − 0.5\u003ci>a\u003c/i>ₓ。以 120 N 为例，向上摩擦力约为 9.52 N，B 在 1 s 内下滑约 23.81 cm。"],"section":"力学","chapter":"牛顿运动定律"}],"topics":{"力学":["运动的描述","相互作用与平衡","牛顿运动定律","曲线运动","万有引力与航天","功与机械能","动量"],"电磁学":["静电场","电路","磁场与带电粒子","电磁感应","交变电流与电磁波"],"振动与波":["机械振动","机械波"],"光学":["几何光学","波动光学"],"热学":["分子动理论与内能","气体与热力学"],"近代物理":["量子与原子结构","原子核","相对论"],"实验与测量":["力学实验","电学实验","测量与数据处理"]},"urls":{"index":"https://cxuxing43-crypto.github.io/physics-lab/?view=index","001":"https://cxuxing43-crypto.github.io/physics-lab/?q=001"}};
-window.labCodes={"index":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAAN3UlEQVR4nO3dwW0kRxBFwaFAB+iC/JD18kMu0ITWVaddFLS5zMeKMICo6enhQ53+2/M8LwBgtz+++gAAwM8JNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/4j7+/Ourj/CtfP7z92uT277f0+c//Xy2nWfb+ad/L9ueZ93nsv9vp9ywASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABICC/h33bHupte7rb9oynn+e2PeZT257nqW3P87bzn/pY9v5Mc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgOv2sOt7q9v2brftT2/bY952nm2mn8+296f++5227fls44YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAfaw+a227ROf2raXXP+89f1s+J3csAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHjZctJ99atu+9W3PH/7LDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwAC7GH/hL1bNu9Jb9tv3rY/Xf/707adhx9zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA6/awp/eJae0Nb3sf6ufna3kfvjc3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAh4e57nq89A2PT+7uk+9Db151PfV66/P/BfbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8P6KO93rPd3Hre8Bnzp9Ptuep/fha5/Pqdu+r/r5p9kv/zE3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Hftp+67fPetjfs+f/a51nfz972Pty2z/1x2fflhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABb8/zvG4yvec6vbdaP/+p2/Zut33ebefZpv58tu2Ln/pc9jynuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwPtXH2C7+t7qtr3kU9P7u/XnM/15tz3/bd9v/fey7fz8mBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLw9z/Mq27aPu20PeJv6PvFt70/9857a9vuqf95t5/9c9v/nlBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/LrNt7/a2Pdppt51n2372tG37x9t+X6fn2fY+bHvftnHDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hva2Pddt+7jbPu+280zbdp76+zz9vm37vHzv39cpN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hT9u293zKvu/3Zk+a//M+nKrvkde5YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0BAfg97ev+1vjd82x7ttj3gbervw7Z99+nzTP/ep932fU1zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA/B72tr3Ybfus9f3XbbZ9v9O27SvXz7/t/1X9PLdxwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAt+d5vvoM38q2vdj6HnB933rb89/2fW17/vX3c9q29/9z2fc1zQ0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAt5fcfW92Nv2jKdtO8+0+ve7bV952rb979veh89l/59PuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4Pe9q2Pdr6Xuy280zbdv768992nm373Lf9v7qNGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MP+xep70tv2cW/7vm47/2227dnX/z98XPZ+umEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwHV72LftrW47//S+b/35bHPb86/vtW/7fZ2qn3+aGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEXLeHXd/P3rb/um3PmNb7s23v+bb3efrzbvu+Ppe9/6fcsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHvYX27bXe3qe6fNv+7z1/d1te8/T71v991i37f2vc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgLfneb76DIRt26s+Nb1vfdvfn3bb+adte3+2/f1t3LABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEg4P0Vt23vtu50L9Y+8fd+n7ftkd/mtr3nU5+XfV43bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Gfum0/dXpveNte7/Tnnd4LP+X7/d62/b/atl/+sez/zzQ3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAi4bg+7vv9a33Od3q+t70/Xn/+2feJtn7f+/pya/n4/4/8PT7lhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIA9bH6r6b3hadv2d6efT/3v1922F37b7/eUGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MNmtW17wNO2nae+Hzxteh96+n3Y9v1uO882btgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQYA/7J+yz/trns23fd9v5p932eadNv2/TfL8tbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PY8z6vMnuv33kuePk99n/i25zPttv8n275f7+ePuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4PGwBu4IYNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0Ar/3+BTN03CXrh2P+AAAAAElFTkSuQmCC","001":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAANtUlEQVR4nO3d0W0rRxBFQcpQAkrBeTh65+EUFMI6BGEhzmMfdlUAwnC44sF+3Y/ruh4AwGx/vfoAAMDPBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3Fff//z6iO8le///j16/3f//rTnYdr9bLv/u9wnf/L5P80bNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97C37aHW94lP2/b9Ttt73nb/0/bI3f9784YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAev2sOt70tP2bk/vMU+7n2nPw+k95vr3VT/PadOe5233f5c3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAiwh82vTNtLnnae06adZ9ue97bvi9fyhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQAB9rD5FfvErzVt//v0eU7vZ981bW+b9+YNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALsYb94T5fX2rZnPO15nra3Xb/Pbeffxhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABKzbw562p7vtPk/vH/v7z+X+X3s/d/l9e2/esAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDg47quV5+BsNP7u6f3g6eZtmc8bb952nnu2vY881zesAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASAgv4d9ek932j5ufS952n2eNu372ub08zltn7t+nm2/D3d5wwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAz8cy0/aJp+2/TrufbfdfP/+252ca+9nvzRs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABOT3sE/vDW/boz399+ufd5pp92k/u8Weeos3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP22OeZto+cf37mnae+v3X97zrpv0+bLv/u7xhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQEB+D3vanus09T3g+vc17fz17/fu+eu/D9P2wqf5iv++3eUNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALye9jTTNuvnXaeu6adf9vnre9J33X689a/37vq/y/TeMMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgI/ruh5l0/ZWt+0B1/d6T6t/3vr/V/15rv+e3DXt+Z/GGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE5PewT9u2B7zt8941bZ942ueddp676uc/rf7/W+cNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3H2Vp97P3dN29u+a9p57A2/9j7v2vb8TPu823jDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8HnZ9P3jbXvXp+6w/P9Oez/rzXz9Pnd+f5/KGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5PWzee7952j7xtPNPu/9p+9zTzn/X3fNP27Ofdp46b9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQsG4Pe9ue7rR94m2m3c+0fe5p6ue3V/3evGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwMd1XY9N6vvWd/m8r7Vtn3jbnvS2//dpz+fXst9zb9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PmIq+/vnjZt//X0fq093dfe/13T9pjtPb/370+dN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hn95bPb0fbM/7ve9n2r7yXfaz+c3zVv//ncYbNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97Dr+76n1c+/ba+6vh887T5Pm3ae07b9fk7jDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPq7repTZZ33u/dxl7/a593/6Pqftbdefn2n3Oc3pPfjv+PNzlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPh8xG3bQ71r2r7ytvNs2y8/ff76/Wx73ur3M403bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP23Otm7aXPO08p237vNP2rev3U9/znvZ5p/GGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5Pey7tu2nTtv33bbXe9q080zbn552P/Xfq/p++few+7zLGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAErNvDru/pTttznbZfO22vd5v693ta/fzbvq9pvGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgD1sfqW+d3t63/r0PvRpztMy7Xmb9vzUecMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAHvY/FF393Gn7W2fPs+0z7ttv/k03+9zv9/v+PNwlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACLCH/YNte6v1fev6eU6zx/za52fa83n6/Kef/69le+resAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBg3R72tj3g07btSdtLbt3ntn3lbff5Pez+T/OGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAEf13W9+gwAwA+8YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA8Bjvv8B/9fTlWnhWLYAAAAASUVORK5CYII="};
+window.BANK={"items":[{"id":"001","title":"多大的推力能让 B 不下滑？","tags":["水平推力","静摩擦力","连接体","整体法与隔离法","临界条件"],"question":"如图所示，物块 A、B 的质量分别为 \u003cspan class='math'>\u003ci>m\u003c/i>₁ = 4 kg\u003c/span>、\u003cspan class='math'>\u003ci>m\u003c/i>₂ = 1 kg\u003c/span>。A、B 间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₁ = 0.5\u003c/span>，A 与水平地面间的动摩擦因数为 \u003cspan class='math'>\u003ci>μ\u003c/i>₂ = 0.5\u003c/span>。设最大静摩擦力与滑动摩擦力大小相等，\u003ci>g\u003c/i> 取 \u003cspan class='math'>10 m/s²\u003c/span>。\u003cbr>在水平力 \u003ci>F\u003c/i> 的推动下，要使 A、B 一起运动且 B 不下滑，则力 \u003ci>F\u003c/i> 的大小可能是（　）。","figure":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTQ2IiBmaWxsPSJub25lIj4KPHRpdGxlPuawtOW5s+WKm+S9nOeUqOS4i+eahOS4pOS4queJqeWdlzwvdGl0bGU+CjxkZWZzPgogPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iOCIgaGVpZ2h0PSI5IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNLTIgOSA3IDBNNiA5IDE1IDAiIHN0cm9rZT0iIzY4N2M5MyIgc3Ryb2tlLXdpZHRoPSIxLjI1Ii8+PC9wYXR0ZXJuPgo8L2RlZnM+CjxwYXRoIGQ9Ik0yMyAxMjZIMzM3VjEzNUgyM1oiIGZpbGw9InVybCgjZ3JhaW4pIi8+CjxwYXRoIGQ9Ik0yMiAxMjZIMzM4IiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4zIi8+CjxwYXRoIGQ9Ik0xMjYgMTI2VjExSDIxNlYxMjZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2VhZjFmZiIvPgo8cGF0aCBkPSJNMjE2IDQySDI3MlY5OEgyMTZaIiBzdHJva2U9IiMxODJmNGMiIHN0cm9rZS13aWR0aD0iMi4yNSIgZmlsbD0iI2ZmZWRjZCIvPgo8ZyBmaWxsPSIjMTMyYTQ0IiBmb250LWZhbWlseT0iQ2FtYnJpYSxHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIxNzEiIHk9Ijc4Ij5BPC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iNzkiPkI8L3RleHQ+PC9nPgo8cGF0aCBkPSJNNDUgNjNIMTE1IiBzdHJva2U9IiMyNDU5Y2IiIHN0cm9rZS13aWR0aD0iMy4yIi8+PHBhdGggZD0ibTEwOCA1NiAxNyA3LTE3IDcgMy03WiIgZmlsbD0iIzI0NTljYiIvPgo8dGV4dCB4PSI3MiIgeT0iNTEiIGZpbGw9IiMyNDU5Y2IiIGZvbnQtZmFtaWx5PSJDYW1icmlhLEdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPC9zdmc+Cg==","alt":"A 放在粗糙水平地面上，B 贴在 A 右侧面上，B 的底部离地。水平推力 F 向右作用在 A 上。","choices":["50 N","100 N","120 N","150 N"],"answer":3,"model":"blocks","explanation":[["先隔离 B，找出它不下滑的条件","B 的重力为 10 N。要保持原来的高度，A 对 B 的静摩擦力就必须向上且等于 10 N。设 A 对 B 的水平弹力为 \u003ci>F\u003c/i>\u003csub>N\u003c/sub>，由题意可知最大静摩擦力为 0.5 × \u003ci>F\u003c/i>\u003csub>N\u003c/sub>。","\u003ci>m\u003c/i>₂\u003ci>g\u003c/i> ≤ \u003ci>μ\u003c/i>₁\u003ci>F\u003c/i>\u003csub>N\u003c/sub>，所以 \u003ci>F\u003c/i>\u003csub>N\u003c/sub> ≥ 20 N"],["水平方向的弹力决定加速度","B 水平方向只受 A 对它的弹力。两块始终紧贴，水平加速度相同。根据牛顿第二定律，1 kg 的 B 至少需要 20 m/s² 的水平加速度。","\u003ci>F\u003c/i>\u003csub>N\u003c/sub> = \u003ci>m\u003c/i>₂\u003ci>a\u003c/i>，所以 \u003ci>a\u003c/i> ≥ 20 m/s²"],["再看整体，算出最小推力","B 不下滑时，地面承受两个物块的总重力 50 N，地面滑动摩擦力为 25 N。推力要克服摩擦力，还要使 5 kg 的整体加速。","\u003ci>F\u003c/i> ≥ 25 N + 5 kg × 20 m/s² = 125 N"]],"takeaway":"选 D。推力为 150 N 时，最大静摩擦力为 12.5 N，而平衡 B 的重力只需 10 N。实际静摩擦力为 10 N，所以 B 也不会向上滑。","extra":["B 下滑时，地面摩擦力还是 25 N 吗？","当 20 N \u003c \u003ci>F\u003c/i> \u003c 125 N 时，B 向下加速。A 对 B 的向上摩擦力 \u003ci>f\u003c/i> 小于 10 N，B 对 A 的向下摩擦力也小于 10 N。因此地面滑动摩擦力为 0.5 × (40 N + \u003ci>f\u003c/i>)，小于 25 N。","用水平方向的牛顿第二定律和 \u003ci>f\u003c/i> = \u003ci>μ\u003c/i>₁\u003ci>m\u003c/i>₂\u003ci>a\u003c/i>ₓ 联立，得到 \u003ci>a\u003c/i>ₓ = (\u003ci>F\u003c/i> − 20 N) / (5.25 kg)，B 向下的加速度为 \u003ci>g\u003c/i> − 0.5\u003ci>a\u003c/i>ₓ。以 120 N 为例，向上摩擦力约为 9.52 N，B 在 1 s 内下滑约 23.81 cm。"],"section":"力学","chapter":"牛顿运动定律"},{"id":"002","origin":"原卷第 6 题 · 4 分","title":"木板的 a–F 图像为什么有折点？","tags":["滑块与木板","板块模型","牛顿第二定律","静摩擦力","滑动摩擦力","整体法与隔离法","a-F 图像","临界条件"],"question":"如图（a），一质量为 \u003ci>M\u003c/i> 的足够长木板静置于光滑水平面上，其上放置质量为 \u003ci>m\u003c/i> 的小滑块。木板受到水平向右、但大小随时间变化的拉力 \u003ci>F\u003c/i>，利用传感器测出木板的加速度 \u003ci>a\u003c/i>，得到的 \u003cspan class='math'>\u003ci>a\u003c/i>–\u003ci>F\u003c/i>\u003c/span> 图像如图（b）所示。已知物体间的最大静摩擦力与滑动摩擦力相等，\u003cspan class='math'>\u003ci>g\u003c/i> = 10 m/s²\u003c/span>，则（　）。","figure":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMTc4IiBmaWxsPSJub25lIiBmb250LWZhbWlseT0iQ2FtYnJpYSxHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE4Ij4KICA8dGl0bGU+5ruR5Z2X5LiO5pyo5p2/44CB5pyo5p2/55qE5Yqg6YCf5bqm5LiO5ouJ5Yqb5Zu+5YOPPC90aXRsZT4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJncm91bmQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8cGF0aCBkPSJNMCA4TDggMCIgc3Ryb2tlPSIjNzM4OWE1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNNSAxMTdIMTc5VjEyNkg1WiIgZmlsbD0idXJsKCNncm91bmQpIi8+CiAgPHBhdGggZD0iTTQgMTE3SDE4MyIgc3Ryb2tlPSIjMjQzOTU1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyBzdHJva2U9IiMyMzNkNWEiIHN0cm9rZS13aWR0aD0iMS45Ij4KICAgIDxyZWN0IHg9IjE5IiB5PSI5MyIgd2lkdGg9IjEzMyIgaGVpZ2h0PSIyMyIgZmlsbD0iI2ZmZWVkMSIgcng9IjEuNSIvPgogICAgPHJlY3QgeD0iNjgiIHk9IjU4IiB3aWR0aD0iMzUiIGhlaWdodD0iMzUiIGZpbGw9IiNlMWVkZmYiIHJ4PSIyIi8+CiAgPC9nPgogIDxnIGZpbGw9IiMxMjJlNGEiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIyMSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICA8dGV4dCB4PSI4NSIgeT0iODAiPm08L3RleHQ+PHRleHQgeD0iODUiIHk9IjExMSI+TTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE3NCIgeT0iOTQiIGZpbGw9IiM1OTNjYjIiPkY8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNTIgMTA0SDE5MCIgc3Ryb2tlPSIjNjI0MWJkIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0xOTkgMTA0TDE4NSA5OFYxMTBaIiBmaWxsPSIjNjI0MWJkIi8+CiAgPGcgc3Ryb2tlPSIjMjUzODU0IiBzdHJva2Utd2lkdGg9IjEuNyI+CiAgICA8cGF0aCBkPSJNMjM1IDExVjEyNkg0MDUiLz4KICAgIDxwYXRoIGQ9Ik0yMzEgMTlMMjM1IDlMMjM5IDE5TTM5NyAxMjJMNDA3IDEyNkwzOTcgMTMwIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0yMzUgODRIMzM3VjEyNk0zMTEuNSAxMjZMMzM3IDg0IiBzdHJva2U9IiM2NTc2OGMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI0IDMiLz4KICA8cGF0aCBkPSJNMjM1IDEyNkwzMzcgODRMMzY4IDcuNDEiIHN0cm9rZT0iIzIwNGU5NSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMzciIGN5PSI4NCIgcj0iMy41IiBmaWxsPSIjMjA0ZTk1Ii8+CiAgPGcgZmlsbD0iIzE0MmY1MCI+CiAgICA8dGV4dCB4PSIyNDciIHk9IjIwIj48dHNwYW4gZm9udC1zdHlsZT0iaXRhbGljIj5hPC90c3Bhbj4vKG0vc8KyKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4NSIgeT0iMTE0Ij48dHNwYW4gZm9udC1zdHlsZT0iaXRhbGljIj5GPC90c3Bhbj4vTjwvdGV4dD4KICAgIDx0ZXh0IHg9IjIzMCIgeT0iOTAiIHRleHQtYW5jaG9yPSJlbmQiPjEuNTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjE0MCIgdGV4dC1hbmNob3I9ImVuZCI+MDwvdGV4dD4KICAgIDx0ZXh0IHg9IjMwOSIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40LjU8L3RleHQ+PHRleHQgeD0iMzQwIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjYuMDwvdGV4dD4KICAgIDxnIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiPgogICAgICA8dGV4dCB4PSI5NSIgeT0iMTcwIj7lm77vvIhh77yJPC90ZXh0Pjx0ZXh0IHg9IjMxNCIgeT0iMTcwIj7lm77vvIhi77yJPC90ZXh0PgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==","alt":"图（a）水平拉力 F 向右作用在木板 M 上，滑块 m 在板上。图（b）木板的加速度随拉力变化。第一段由原点到（6.0 N，1.5 m/s²），第二段更陡，其反向延长线与横轴交于 4.5 N。","choices":["滑块的质量 \u003cspan class='math'>\u003ci>m\u003c/i> = 3 kg\u003c/span>","木板的质量 \u003cspan class='math'>\u003ci>M\u003c/i> = 2 kg\u003c/span>","滑块与木板间动摩擦因数为 0.25","当 \u003cspan class='math'>\u003ci>F\u003c/i> = 7.5 N\u003c/span> 时，滑块的加速度为 \u003cspan class='math'>3 m/s²\u003c/span>"],"stackChoices":true,"answer":0,"feedback":["两段斜率的倒数分别给出总质量和木板质量，相减就得到滑块质量。","用第二段的斜率求木板质量。留意虚线与横轴相交的位置。","先读出滑动摩擦力，再除以滑块对木板的压力。","看 7.5 N 处的两个点。图（b）记录木板的加速度，D 项问的是滑块。"],"model":"plank","explanation":[["折点前，两者一起加速","取向右为正。地面光滑，滑块和木板组成的系统在水平方向只受拉力。两者没有相对滑动，故 \u003ci>F\u003c/i> = (\u003ci>M\u003c/i> + \u003ci>m\u003c/i>)\u003ci>a\u003c/i>。第一段斜率的倒数就是总质量。","\u003ci>M\u003c/i> + \u003ci>m\u003c/i> = \u003cspan class='ratio'>\u003cspan>6.0 N\u003c/span>\u003cspan>1.5 m/s²\u003c/span>\u003c/span> = 4 kg"],["折点后，单独研究木板","滑块对木板的摩擦力向左，大小恒定。由 \u003ci>Ma\u003c/i> = \u003ci>F\u003c/i> − \u003ci>f\u003c/i> 可知，第二段延长线的横截距 4.5 N 等于滑动摩擦力的大小。这一段斜率的倒数就是木板质量。","\u003ci>M\u003c/i> = \u003cspan class='ratio'>\u003cspan>(6.0 − 4.5) N\u003c/span>\u003cspan>1.5 m/s²\u003c/span>\u003c/span> = 1 kg\u003cbr>\u003ci>m\u003c/i> = 4 kg − 1 kg = 3 kg"],["分清两块的加速度","滑块在水平方向只受向右的摩擦力。开始相对滑动后，滑块加速度保持 1.5 m/s²。拉力达到 7.5 N 时，木板的合力为 3 N，加速度为 3 m/s²。接触面上压力为 30 N。","\u003ci>μ\u003c/i> = \u003cspan class='ratio'>\u003cspan>4.5 N\u003c/span>\u003cspan>30 N\u003c/span>\u003c/span> = 0.15\u003cbr>\u003ci>a\u003c/i>\u003csub>滑块\u003c/sub> = \u003cspan class='ratio'>\u003cspan>4.5 N\u003c/span>\u003cspan>3 kg\u003c/span>\u003c/span> = 1.5 m/s²"]],"takeaway":"选 A。拉力达到 6 N 时，静摩擦力恰好达到上限，两者仍同速。继续增大拉力，摩擦力维持 4.5 N，新增的拉力全部转化为木板合力的增量。因此木板加速度连续，图线斜率变为原来的 4 倍。","extra":["4.5 N 和 6 N 各表示什么？","虚线是把滑动后的直线反向延长得到的。把木板加速度形式上取为零，就有 F = f，所以横截距能给出滑动摩擦力的大小。它不代表两者从 4.5 N 开始相对滑动。","试着依次点 4.5 N、6 N、7.5 N。第一次拉力增加 1.5 N，静摩擦力增加 1.125 N，木板加速度只增加 0.375 m/s²。第二次拉力也增加 1.5 N，摩擦力不再增加，木板加速度就增加了 1.5 m/s²。"],"section":"力学","chapter":"牛顿运动定律"}],"topics":{"力学":["运动的描述","相互作用与平衡","牛顿运动定律","曲线运动","万有引力与航天","功与机械能","动量"],"电磁学":["静电场","电路","磁场与带电粒子","电磁感应","交变电流与电磁波"],"振动与波":["机械振动","机械波"],"光学":["几何光学","波动光学"],"热学":["分子动理论与内能","气体与热力学"],"近代物理":["量子与原子结构","原子核","相对论"],"实验与测量":["力学实验","电学实验","测量与数据处理"]},"urls":{"index":"https://cxuxing43-crypto.github.io/physics-lab/?view=index","001":"https://cxuxing43-crypto.github.io/physics-lab/?q=001","002":"https://cxuxing43-crypto.github.io/physics-lab/?q=002"}};
+window.labCodes={"index":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAAN3UlEQVR4nO3dwW0kRxBFwaFAB+iC/JD18kMu0ITWVaddFLS5zMeKMICo6enhQ53+2/M8LwBgtz+++gAAwM8JNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/4j7+/Ourj/CtfP7z92uT277f0+c//Xy2nWfb+ad/L9ueZ93nsv9vp9ywASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABICC/h33bHupte7rb9oynn+e2PeZT257nqW3P87bzn/pY9v5Mc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgOv2sOt7q9v2brftT2/bY952nm2mn8+296f++5227fls44YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAfaw+a227ROf2raXXP+89f1s+J3csAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHjZctJ99atu+9W3PH/7LDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwAC7GH/hL1bNu9Jb9tv3rY/Xf/707adhx9zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA6/awp/eJae0Nb3sf6ufna3kfvjc3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAh4e57nq89A2PT+7uk+9Db151PfV66/P/BfbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8P6KO93rPd3Hre8Bnzp9Ptuep/fha5/Pqdu+r/r5p9kv/zE3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Hftp+67fPetjfs+f/a51nfz972Pty2z/1x2fflhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABb8/zvG4yvec6vbdaP/+p2/Zut33ebefZpv58tu2Ln/pc9jynuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwPtXH2C7+t7qtr3kU9P7u/XnM/15tz3/bd9v/fey7fz8mBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLw9z/Mq27aPu20PeJv6PvFt70/9857a9vuqf95t5/9c9v/nlBs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABLy/LrNt7/a2Pdppt51n2372tG37x9t+X6fn2fY+bHvftnHDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hva2Pddt+7jbPu+280zbdp76+zz9vm37vHzv39cpN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hT9u293zKvu/3Zk+a//M+nKrvkde5YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0BAfg97ev+1vjd82x7ttj3gbervw7Z99+nzTP/ep932fU1zwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCA/B72tr3Ybfus9f3XbbZ9v9O27SvXz7/t/1X9PLdxwwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAt+d5vvoM38q2vdj6HnB933rb89/2fW17/vX3c9q29/9z2fc1zQ0bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAt5fcfW92Nv2jKdtO8+0+ve7bV952rb979veh89l/59PuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4Pe9q2Pdr6Xuy280zbdv768992nm373Lf9v7qNGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MP+xep70tv2cW/7vm47/2227dnX/z98XPZ+umEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwHV72LftrW47//S+b/35bHPb86/vtW/7fZ2qn3+aGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEXLeHXd/P3rb/um3PmNb7s23v+bb3efrzbvu+Ppe9/6fcsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDAHvYX27bXe3qe6fNv+7z1/d1te8/T71v991i37f2vc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgLfneb76DIRt26s+Nb1vfdvfn3bb+adte3+2/f1t3LABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEg4P0Vt23vtu50L9Y+8fd+n7ftkd/mtr3nU5+XfV43bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72Gfum0/dXpveNte7/Tnnd4LP+X7/d62/b/atl/+sez/zzQ3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAi4bg+7vv9a33Od3q+t70/Xn/+2feJtn7f+/pya/n4/4/8PT7lhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIA9bH6r6b3hadv2d6efT/3v1922F37b7/eUGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE2MNmtW17wNO2nae+Hzxteh96+n3Y9v1uO882btgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQYA/7J+yz/trns23fd9v5p932eadNv2/TfL8tbtgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PY8z6vMnuv33kuePk99n/i25zPttv8n275f7+ePuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAQH4PGwBu4IYNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0Ar/3+BTN03CXrh2P+AAAAAElFTkSuQmCC","001":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAANtUlEQVR4nO3d0W0rRxBFQcpQAkrBeTh65+EUFMI6BGEhzmMfdlUAwnC44sF+3Y/ruh4AwGx/vfoAAMDPBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3Fff//z6iO8le///j16/3f//rTnYdr9bLv/u9wnf/L5P80bNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97C37aHW94lP2/b9Ttt73nb/0/bI3f9784YNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAev2sOt70tP2bk/vMU+7n2nPw+k95vr3VT/PadOe5233f5c3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAiwh82vTNtLnnae06adZ9ue97bvi9fyhg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQAB9rD5FfvErzVt//v0eU7vZ981bW+b9+YNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALsYb94T5fX2rZnPO15nra3Xb/Pbeffxhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABKzbw562p7vtPk/vH/v7z+X+X3s/d/l9e2/esAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASDg47quV5+BsNP7u6f3g6eZtmc8bb952nnu2vY881zesAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASAgv4d9ek932j5ufS952n2eNu372ub08zltn7t+nm2/D3d5wwaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoCAz8cy0/aJp+2/TrufbfdfP/+252ca+9nvzRs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABOT3sE/vDW/boz399+ufd5pp92k/u8Weeos3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP22OeZto+cf37mnae+v3X97zrpv0+bLv/u7xhA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQEB+D3vanus09T3g+vc17fz17/fu+eu/D9P2wqf5iv++3eUNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALye9jTTNuvnXaeu6adf9vnre9J33X689a/37vq/y/TeMMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgI/ruh5l0/ZWt+0B1/d6T6t/3vr/V/15rv+e3DXt+Z/GGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAE5PewT9u2B7zt8941bZ942ueddp676uc/rf7/W+cNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAI+H3H2Vp97P3dN29u+a9p57A2/9j7v2vb8TPu823jDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8HnZ9P3jbXvXp+6w/P9Oez/rzXz9Pnd+f5/KGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5PWzee7952j7xtPNPu/9p+9zTzn/X3fNP27Ofdp46b9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQsG4Pe9ue7rR94m2m3c+0fe5p6ue3V/3evGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwMd1XY9N6vvWd/m8r7Vtn3jbnvS2//dpz+fXst9zb9gAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQ8PmIq+/vnjZt//X0fq093dfe/13T9pjtPb/370+dN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hn95bPb0fbM/7ve9n2r7yXfaz+c3zVv//ncYbNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97Dr+76n1c+/ba+6vh887T5Pm3ae07b9fk7jDRsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPq7repTZZ33u/dxl7/a593/6Pqftbdefn2n3Oc3pPfjv+PNzlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACPh8xG3bQ71r2r7ytvNs2y8/ff76/Wx73ur3M403bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAjI72FP23Otm7aXPO08p237vNP2rev3U9/znvZ5p/GGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH5Pey7tu2nTtv33bbXe9q080zbn552P/Xfq/p++few+7zLGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAErNvDru/pTttznbZfO22vd5v693ta/fzbvq9pvGEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgD1sfqW+d3t63/r0PvRpztMy7Xmb9vzUecMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAHvY/FF393Gn7W2fPs+0z7ttv/k03+9zv9/v+PNwlzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACLCH/YNte6v1fev6eU6zx/za52fa83n6/Kef/69le+resAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBg3R72tj3g07btSdtLbt3ntn3lbff5Pez+T/OGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAEf13W9+gwAwA+8YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA8Bjvv8B/9fTlWnhWLYAAAAASUVORK5CYII=","002":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQCAIAAACn190HAAANyElEQVR4nO3dwW0kRxBFwaFAB+iC/JD18kMu0ITRVScRhWXu5GNFGED0VvfOQ53+2/P5fAAAu/3x6gcAAL4m2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEPD+iPv4869XP8KP8vnP34+y6e/h9HxOn2fb36//f3Se/KTfNzdsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACMjvYd+2h1rfJ77t+bftMdf3wqfVfx/qz3/qY9n3M80NGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAKu28Ou761u27utn8/08zuf176vbfvi/v+2zmcbN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIsIfNb7Vt/3jabfu+0+d/2/cD/+WGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAH2sPlRtu1Pb9tX3nY+088zvZ+97Tz52dywASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIMAe9hfs3bbU94y3PU/9+ae/B98bv5MbNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AARct4d9ul9Ly217xp6fX/keaHHDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgID8Hva2fWJa+9a8Vn2/vP73aXHDBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgIC35/P5KJvex71tX/m2/d1t73f6/LftSd/2/7f+/NNu+/055YYNAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAe+Py9y2j7vt75/a9jyntp3PtOnnue37n1bf5/647H25YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0DA2/P5fJTZx/3e8zl1297wtj3g285/m/p5bvv9PPW57DynuWEDQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAwHV72Nv2Vm/b091m2550/Tzr539q2/u67Xv7XPZ7OM0NGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALye9in6vuv027bJ972PLftB3tfP/v73Pb8n8u+/1Nu2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABDw/oib3kPdthd72/7rNtu+t217w6fq57Pt/E+fZ9vv4bb9+G3csAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASAgv4dt77m1p3tq2/7xqW37wdve72372faev9fnsu9zmhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABOT3sKfV91br+8G89vy3fQ/2pF97Pn5PXssNGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAALsYcf2gLft0W47n23PM32e2/aP6+/rtu9n2m3va5obNgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AATk97Cn91Dt0X7v+Uyr73lve/5t+8qntj3/tvOvP89t3LABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgIL+HXd/Pnn7+bXvJt+2Rn6o/f/193bbHvO33Yds+/TZu2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABBw3R72tr3qU/X919vOp/7v3baPvm0/+1T9fLZ9zx+X7We7YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0DAdXvY2/ZT7XN/7/vatte77e/X95vr5zNt2372tuepc8MGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAgOv2sLft6U6r723f9j1sO89t+9bbzqd+ntvOf9vzbOOGDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAGCDQABgg0AAYINAAHX7WHftne7bb/2VH3v9ra97W3fZ/19bfs9mVZ//mlu2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABBgD/vFtu3dnv79bXvGt+31bnueber73NOm/723nec0N2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIsIcd2xvetu+7bV952793+vvZ9j3Uv5/6eW7jPL+XGzYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEvD2fz1c/A2Hb9sLr+9mnbttjru8r17//bXvwH/Hfn1Nu2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABDw/ojbtndbd7oXu21ftr6Pu+17tuf9WvXvedrnZf9eN2wACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIyO9hn7ptP3V6X3nbXu+2/ebpffHb3u+2vfDbfq+2nf/Hsu9zmhs2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABFy3h13ff63vuU6f521726due/7pveTTv7/t92Ra/f/jNm7YABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAECDYABAg2AAQINgAEGAPm99q235tfZ94er95Wv35p23bL6+/r89lvz+n3LABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgwB42q03v6db3fbedz7Y95mnT30/9/dafZxs3bAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAgQbAAIEGwACBBsAAiwh/0F+6zOZ7P6XnV9j3z63ztt23ny/9ywASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIECwASBAsAEgQLABIOC6PWz7r689z+k94G17w9tse1/1/e/678m291v/Pqe5YQNAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0CAYANAgGADQIBgA0DA2/P5fPUzAABfcMMGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAAMEGgADBBoAAwQaAx37/An4V99sQ1LN4AAAAAElFTkSuQmCC"};
 window.labModels={};
 'use strict';
 window.labModels["blocks"]=function({$,icon,q,reset}){
@@ -381,6 +457,242 @@ return {pick(i){
 }};
 };
 
+// 图（b）给出木板加速度。演示沿着从静止单调增力的路径取样。
+'use strict';
+window.labModels["plank"]=function({$,icon}){
+ const m=3, M=1, limit=4.5, rate=3, threshold=limit*(m+M)/m, tc=threshold/rate, end=3;
+ function solve(t){
+   const F=rate*t, f=Math.min(limit,m*F/(m+M));
+   const common=Math.min(t,tc), dt=Math.max(0,t-tc);
+   const v0=rate*common**2/(2*(m+M)), x0=rate*common**3/(6*(m+M));
+   const vm=v0+dt*limit/m, xm=x0+v0*dt+dt*dt*limit/(2*m);
+   // 超过临界拉力后，板相对滑块的加速度为 rate * dt / M。
+   const vM=vm+rate*dt**2/(2*M), xM=xm+rate*dt**3/(6*M);
+   return {t,F,f,am:f/m,aM:(F-f)/M,vm,vM,xm,xM,
+     mode:!t?'rest':t<tc?'hold':t===tc?'edge':'slide'};
+ }
+ const lab=$('lab');
+ lab.classList.add('plank-lab');
+ lab.innerHTML=`
+  <div class="line pl-top"><h2>${icon('lab')}动态实验</h2>
+    <div class="pl-legend"><span class="pl-v">对地速度</span><span class="pl-f">摩擦力</span><span class="pl-p">拉力</span></div>
+  </div>
+  <div class="scene">
+   <span id="state" role="status"></span><span id="pl-slip"></span>
+   <svg id="motion" role="img" aria-label="滑块和木板的水平受力与对地速度"></svg>
+  </div>
+  <div class="pl-load">
+    <label for="force">拉力 <i>F</i> <output id="value" for="force"></output></label>
+    <div class="pl-snaps" role="group" aria-label="比较折点前后">
+      <button data-newtons="4.5">4.5 N</button><button data-newtons="6" id="critical">6 N 临界</button><button data-newtons="7.5">7.5 N</button>
+    </div>
+  </div>
+  <div class="player">
+    <button id="play" aria-label="从头播放"></button>
+    <button id="again" class="icon" aria-label="回到起点" title="回到起点">${icon('back')}</button>
+    <input id="force" type="range" min="0" max="9" step="0.03" value="4.5" aria-label="沿增力过程选择拉力，单位牛顿">
+    <span id="timer"></span>
+    <select id="speed" aria-label="播放速度"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select>
+  </div>
+  <div class="pl-monitor">
+    <div class="pl-plot">
+      <div class="pl-keys"><span>加速度与拉力</span><span>木板</span><span>滑块</span></div>
+      <svg id="pl-graph" role="img" aria-label="木板和滑块的加速度随拉力变化。实线为木板，虚线为滑块。"></svg>
+    </div>
+    <dl class="pl-readings">
+      <div><dt>木板加速度</dt><dd id="pl-board-a"></dd></div>
+      <div><dt>滑块加速度</dt><dd id="pl-block-a"></dd></div>
+      <div><dt>摩擦力大小</dt><dd id="pl-friction"></dd></div>
+    </dl>
+  </div>
+  <p id="pl-observe"></p>
+  <details class="setting"><summary>实验条件与读图方法</summary>
+    <p>取水平向右为正，两物体从静止出发。原图给出的是木板的加速度与拉力的关系。为演示速度和位移，设拉力每秒增加 3 N，演示 0 至 3 s。拖动滑条或点按曲线图可回看对应时刻。播放经过 6 N、7.5 N 时各停留约 1 秒。</p>
+    <p>只画水平力，竖直方向受力平衡。速度用同一比例，三个力另用同一比例。物体尺寸为示意，两枚三角标记起初对齐，错开后可看出滑块相对木板的位移。</p>
+    <p>蓝实线是原题中木板的测量曲线，绿色虚线是由模型算出的滑块加速度。两线重合表示加速度相同。灰色斜虚线是第二段的反向延长线，仅用来读横截距。</p>
+  </details>`;
+ const $svg=$('motion'), graph=$('pl-graph');
+ const ink='#1c324c', blue='#2057cb', green='#087865', orange='#c3510b', purple='#7442bb';
+ const max=solve(end);
+ let tick=150, preview=true, running=false, frame=0, previous, elapsed=0, geom, axis;
+ const number=(n,d=3)=>String(Math.round((n+1e-10)*10**d)/10**d);
+ const line=(x,y,X,Y,stroke,width=1,extra='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
+ const word=(x,y,text,color=ink,sz=14,anchor='middle',weight=550,extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-weight="${weight}" font-size="${sz}" dominant-baseline="central" ${extra}>${text}</text>`;
+ const place=(id,x,y)=>$(id).setAttribute('transform','translate('+x+' '+y+')');
+ const show=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
+ function arrow(id,x,y,n,speed){
+   const obj=$(id), a=Math.abs(n);
+   obj.setAttribute('transform',`translate(${x} ${y}) scale(${n<0?-1:1} 1)`);
+   if(a<.01){obj.innerHTML='';return}
+   const h=Math.min(11,a*.6), b=Math.min(6,h*.6), base=a-h;
+   const shape=speed?`<path d="M0 0H${a}M${base} -${b}L${a} 0L${base} ${b}" stroke="currentColor" stroke-width="${Math.min(3,h*.6)}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`:
+     `<path fill="currentColor" d="M0 -${b*.34}H${base}V-${b}L${a} 0L${base} ${b}V${b*.34}H0Z"/>`;
+   obj.innerHTML=shape+`<circle r="${Math.min(3.2,a*.21)}" fill="currentColor"/>`;
+ }
+ function layout(){
+   const w=$svg.clientWidth, gw=graph.clientWidth;
+   if(!w||!gw)return;
+   const small=w<440, r=Math.min(w*.132,58), p=w*.226;
+   const fs=small?12:14, vf=small?13:15;
+   geom={w,p,r,fs,small,forceUnit:w*.203/max.F,speedUnit:w*.38/max.vM,displacement:w*.30/max.xM};
+   $svg.setAttribute('viewBox','0 0 '+w+' 264');
+   const label=(id,color,size=fs,anchor='middle')=>word(0,0,'',color,size,anchor,600,'id="'+id+'"');
+   const vector=(id,color)=>`<g id="${id}" color="${color}"></g>`;
+   $svg.innerHTML=`
+    <defs>
+      <pattern id="pl-floor" width="11" height="10" patternUnits="userSpaceOnUse">
+        <path d="M-1 10L8 0M10 10L19 0" fill="none" stroke="#9cb1cd"/>
+      </pattern>
+      <linearGradient id="pl-timber" x2="0" y2="1"><stop stop-color="#fff2d9"/><stop offset="1" stop-color="#ffdfac"/></linearGradient>
+      <linearGradient id="pl-steel" x2="0" y2="1"><stop stop-color="#daeaff"/><stop offset="1" stop-color="#b7d6fd"/></linearGradient>
+    </defs>
+    <rect width="${w}" y="200" height="10" fill="url(#pl-floor)"/>
+    ${line(0,200,w,200,'#627c9a',1.6)}
+    <g id="pl-board">
+      <rect x="-${p}" y="0" width="${2*p}" height="54" rx="3" fill="url(#pl-timber)" stroke="#a87638" stroke-width="1.25"/>
+      <path d="M-${p-3} 50H${p-3}M-${p-7} 38q${p*.18} -3 ${p*.36} 0M${p*.53} 41q${p*.17} 2 ${p*.35} -1" stroke="#ce9e62" fill="none"/>
+      <path d="M0 1L-4 8H4Z" fill="${ink}"/>
+      ${word(0,37,'M',ink,17,'middle',600,'font-family="Georgia" font-style="italic"')}
+      ${line(0,64,0,76,'#708bac',1,'stroke-dasharray="3 3"')}
+    </g>
+    <g id="pl-block">
+      <rect x="-${r}" y="-64" width="${r*2}" height="64" rx="4" fill="url(#pl-steel)" stroke="#597fb8" stroke-width="1.25"/>
+      ${line(-r+5,-60,r-5,-60,'#f4faff',1.7)}
+      ${line(0,-80,0,-64,'#708bac',1,'stroke-dasharray="3 3"')}
+      <path d="M0 -1L-4 -8H4Z" fill="${ink}"/>
+      ${word(0,-46,'m',ink,18,'middle',600,'font-family="Georgia" font-style="italic"')}
+    </g>
+    ${vector('pl-vm',blue)}${vector('pl-vM',blue)}
+    ${vector('pl-fm',orange)}${vector('pl-fM',orange)}${vector('pl-F',purple)}
+    ${label('pl-vm-text',blue,vf)}${label('pl-vM-text',blue,vf)}
+    ${label('pl-fm-text','#a74008',fs,'start')}${label('pl-fM-text','#973b08',fs,'start')}
+    ${label('pl-F-text',purple,fs)}`;
+   drawAxes(gw);
+   draw();
+ }
+ function drawAxes(w){
+   const left=33, right=w-50, dx=(right-left)/9;
+   const X=F=>left+F*dx, Y=a=>152-a*26;
+   axis={X,Y,left,dx};
+   graph.setAttribute('viewBox','0 0 '+w+' 180');
+   const muted='#586e89', label=(x,y,s,anchor='middle')=>word(x,y,s,muted,12,anchor,500);
+   let svg=label(left+8,10,'a / (m/s²)','start')+label(w-1,152,'F / N','end');
+   for(const a of [1.5,3,4.5]){
+     svg+=line(left,Y(a),right,Y(a),'#dae4f1')+label(left-7,Y(a),a.toFixed(1),'end');
+   }
+   for(const f of [0,4.5,6,7.5,9]){
+     svg+=line(X(f),152,X(f),157,'#7990aa')+label(X(f),168,String(f));
+   }
+   svg+=line(left,22,left,152,'#627c9b',1.4)+line(left,152,right+10,152,'#627c9b',1.4);
+   svg+='<path d="M29 26L33 18L37 26Z M'+(right+8)+' 148l8 4-8 4Z" fill="#627c9b"/>';
+   svg+=line(X(limit),Y(0),X(threshold),Y(1.5),'#74879f',1.5,'stroke-dasharray="4 4"');
+   svg+=line(X(threshold),Y(1.5),X(threshold),152,'#879cb7',1,'stroke-dasharray="3 3"');
+   const joint=`M${left} 152L${X(threshold)} ${Y(1.5)}`;
+   svg+=`<path d="${joint}L${right} ${Y(max.aM)}" fill="none" stroke="${blue}" stroke-width="3.4"/>
+     <path d="${joint}H${right}" fill="none" stroke="${green}" stroke-dasharray="7 5" stroke-width="2.5"/>
+     <circle cx="${X(6)}" cy="${Y(1.5)}" r="3.8" fill="${ink}"/>
+     <line id="pl-guide" y2="152" stroke="${purple}" stroke-width="1.4" stroke-dasharray="3 3"/>
+     <circle id="pl-board-dot" r="6.5" fill="${blue}" stroke="white" stroke-width="1.5"/>
+     <circle id="pl-block-dot" r="4" fill="${green}" stroke="white" stroke-width="1.2"/>`;
+   graph.innerHTML=svg;
+ }
+ function draw(){
+   if(!geom)return;
+   const {w,p,r,small,forceUnit,speedUnit,displacement}=geom;
+   const s=solve(tick/100), {t,F,f,vm,vM,am,aM,xm,xM,mode}=s;
+   const mPos=.25*w+xm*displacement, MPos=.25*w+xM*displacement, tip=MPos+p;
+   place('pl-board',MPos,146);place('pl-block',mPos,146);
+   arrow('pl-vm',mPos,63,vm*speedUnit,true);
+   arrow('pl-vM',MPos,226,vM*speedUnit,true);
+   arrow('pl-fm',mPos,127,f*forceUnit);
+   arrow('pl-fM',mPos,163,-f*forceUnit);
+   arrow('pl-F',tip,183,F*forceUnit);
+   const velX=x=>Math.max(x,small?68:82);
+   place('pl-vm-text',velX(mPos),45);
+   place('pl-vM-text',velX(MPos),246);
+   place('pl-fm-text',mPos+Math.max(f*forceUnit,r)+6,127);
+   place('pl-fM-text',mPos+8,163);
+   place('pl-F-text',Math.min(w-(small?31:38),tip+Math.max(small?34:39,F*forceUnit/2)),164);
+   show('pl-vm-text','滑块 '+number(vm)+' m/s');
+   show('pl-vM-text','木板 '+number(vM)+' m/s');
+   show('pl-fm-text','f '+number(f)+' N');show('pl-fM-text','f′ '+number(f)+' N');
+   show('pl-F-text','F '+number(F,2)+' N');
+   lab.dataset.state=mode;
+   const state={rest:'静止',hold:'静摩擦 · 同速',edge:'最大静摩擦',slide:'滑动摩擦'}[mode];
+   show('state',state);
+   const shift=(xM-xm)*100;
+   show('pl-slip',mode==='slide'?'相对左移 '+(shift<.01?'不足 0.01':number(shift,2))+' cm':'相对位移 0 cm');
+   show('value',F.toFixed(2)+' N');show('timer',t.toFixed(2)+' s');
+   $('force').value=F.toFixed(2);
+   $('force').style.setProperty('--fill',100*F/max.F+'%');
+   $('force').setAttribute('aria-valuetext',number(F,2)+' 牛顿，'+state+'，时间 '+t.toFixed(2)+' 秒');
+   for(const btn of lab.querySelectorAll('[data-newtons]'))btn.setAttribute('aria-pressed',String(+btn.dataset.newtons===F));
+   show('pl-board-a',number(aM)+' m/s²');show('pl-block-a',number(am)+' m/s²');
+   show('pl-friction',number(f)+' N');
+   const {X,Y}=axis;
+   place('pl-board-dot',X(F),Y(aM));place('pl-block-dot',X(F),Y(am));
+   const guide=$('pl-guide');
+   guide.setAttribute('x1',X(F));guide.setAttribute('x2',X(F));guide.setAttribute('y1',Y(aM));
+   graph.setAttribute('aria-label',`拉力 ${number(F)} 牛，木板加速度 ${number(aM)} 米每二次方秒，滑块加速度 ${number(am)} 米每二次方秒。`);
+   $svg.setAttribute('aria-label',`滑块和木板的对地速度分别为 ${number(vm)} 和 ${number(vM)} 米每秒。`+
+     (F?`拉力 ${number(F)} 牛向右。滑块受向右的摩擦力，木板受向左的摩擦力，各 ${number(f)} 牛。`:'拉力和摩擦力均为零。'));
+   const note={
+     rest:'从静止开始，向右缓慢增大拉力。观察两枚三角标记何时开始错开。',
+     hold:'木板靠静摩擦力带着滑块一起加速。拉力增大时，两根橙色箭头也一起变长。',
+     edge:'拉力为 6 N 时，两者仍同速。此时静摩擦力恰好达到 4.5 N，再增大拉力就会发生相对滑动。',
+     slide:'滑块仍向右加速，但木板加速更快。摩擦力保持 4.5 N，滑块相对木板向左滑动。'
+   }[mode];
+   show('pl-observe',tick===250?'在 7.5 N 处，蓝点表示木板的加速度，绿点表示滑块的加速度。对照 D 项，看清它问的是哪一个物体。':note);
+ }
+ function button(){
+   const title=running?'暂停':preview?'从头播放':tick===300?'重播':tick?'继续':'播放';
+   $('play').innerHTML=icon(running?'pause':tick===300?'back':'play');
+   $('play').title=title;$('play').setAttribute('aria-label',title);
+ }
+ function pause(){running=false;cancelAnimationFrame(frame);button()}
+ function seek(F){
+   preview=false;tick=Math.round(100*Math.max(0,Math.min(max.F,F))/rate);
+   pause();draw();
+ }
+ // 沿同一条增力轨迹回看。改变进度不会变成一次新的恒力实验。
+ function animate(now){
+   if(!running)return;
+   const delta=Math.max(0,Math.min(now-previous,100))/1000;
+   previous=now;
+   const nextStop=[tc,2.5].find(x=>elapsed<x);
+   if(holdTime>0)holdTime-=delta;
+   else{
+     elapsed+=delta*Number($('speed').value);
+     if(nextStop!==undefined&&elapsed>=nextStop){elapsed=nextStop;holdTime=1}
+   }
+   const n=Math.min(300,Math.floor(elapsed*100+1e-7));
+   if(n!==tick){tick=n;draw()}
+   if(tick===300)pause();else frame=requestAnimationFrame(animate);
+ }
+ let holdTime=0;
+ $('play').onclick=()=>{
+   if(running){pause();return}
+   if(tick===300||preview)tick=0;
+   preview=false;running=true;previous=performance.now();elapsed=tick/100;holdTime=0;
+   draw();button();frame=requestAnimationFrame(animate);
+ };
+ $('again').onclick=()=>seek(0);
+ $('force').oninput=e=>seek(Number(e.target.value));
+ $('force').onpointerdown=pause;
+ for(const btn of lab.querySelectorAll('[data-newtons]'))btn.onclick=()=>seek(+btn.dataset.newtons);
+ function graphSeek(event){
+   const F=(event.clientX-graph.getBoundingClientRect().left-axis.left)/axis.dx;
+   const point=[4.5,6,7.5].find(x=>Math.abs(x-F)*axis.dx<4);
+   seek(point??F);
+ }
+ graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);graphSeek(e)};
+ graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))graphSeek(e)};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ new ResizeObserver(layout).observe(lab);
+ layout();button();
+ return {pick(i){seek([6,7.5,6,7.5][i])}};
+};
+
 (()=>{
 'use strict';
 const $=s=>document.getElementById(s);
@@ -402,7 +714,7 @@ const icons={
 };
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[k]+'</svg>';
 const params=new URLSearchParams(location.search);
-const id=params.get('q');
+const id=params.get('q')||window.BANK.startAt;
 const isIndex=params.get('view')==='index'||(id&&!items.some(q=>q.id===id));
 const q=items.find(q=>q.id===id)||items[0];
 const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -411,6 +723,7 @@ const title=isIndex?'知识目录':q.title;
 document.title=title+' · 高中物理动态实验室';
 $('share').innerHTML=icon('share')+'<span>'+(isIndex?'分享目录':'分享本题')+'</span>';
 $('share').setAttribute('aria-label',isIndex?'分享目录':'分享本题');
+if(!urls[key] || (location.protocol==='file:' && !window.labCodes)) $('share').style.display='none';
 $('catalog-link').insertAdjacentHTML('afterbegin',icon('book'));
 $('experiment-link').insertAdjacentHTML('afterbegin',icon('lab'));
 $(isIndex?'catalog-link':'experiment-link').setAttribute('aria-current','page');
@@ -475,12 +788,13 @@ function index(){
  $('search').oninput=()=>update();update(false);
 }
 function lesson(){
+  const hint=q.feedback?'选择一项，核对判断并观察相应的实验状态。':'选择一个选项，观察实验中的变化。';
   $('main').innerHTML='<div class="trail"><a href="?view=index">知识目录</a><span>/</span><a href="?view=index&section='+encodeURIComponent(q.section)+'">'+q.section+'</a><span>/</span>'+q.chapter+'</div>'+
   '<div class="headline"><h1>'+q.title+'</h1><button id="print" class="quiet">'+icon('print')+'打印题目</button></div>'+
-  '<div class="workspace"><section class="paper"><div class="line"><h2>'+icon('pen')+'题目</h2><span class="label">单选题</span></div>'+
+  '<div class="workspace"><section class="paper'+(q.stackChoices?' long-paper':'')+'"><div class="line"><h2>'+icon('pen')+'题目</h2>'+(q.origin?'<span class="small">'+q.origin+'</span>':'')+'<span class="label">单选题</span></div>'+
   '<p class="question">'+q.question+'</p><img class="diagram" src="'+q.figure+'" alt="'+q.alt+'">'+
-  '<div id="options" role="group" aria-label="选择一个答案">'+q.choices.map((c,i)=>'<button data-answer="'+i+'" aria-pressed="false"><span>'+letters[i]+'</span>'+c+'</button>').join('')+'</div>'+
-  '<p id="result" role="status">选择一个选项，观察实验中的变化。</p></section>'+
+  '<div id="options" role="group" aria-label="选择一个答案">'+q.choices.map((c,i)=>'<button data-answer="'+i+'" aria-pressed="false"><span class="letter">'+letters[i]+'</span><span class="option-text">'+c+'</span></button>').join('')+'</div>'+
+  '<p id="result" role="status">'+hint+'</p></section>'+
   '<section class="lab" id="lab" aria-label="动态实验"></section></div>'+
   '<details class="solutions" id="solution"><summary><h2>'+icon('bulb')+'解题思路与推导</h2><span class="expand"></span></summary>'+
   '<div class="answer"><div class="solution-top"><b>答案　'+letters[q.answer]+'　'+q.choices[q.answer]+'</b><span>'+q.tags.join('　')+'</span></div>'+
@@ -492,7 +806,8 @@ function lesson(){
   function mark(i){
     options.forEach((b,n)=>{b.setAttribute('aria-pressed',n===i);b.className=n===i?(i===q.answer?'right':'wrong'):''});
     $('result').className=i<0?'':i===q.answer?'right':'wrong';
-    $('result').textContent=i<0?'选择一个选项，观察实验中的变化。':i===q.answer?'选对了！'+letters[i]+' 项符合条件。':'再试一次。'+letters[i]+' 项不满足题设条件。';
+    $('result').textContent=i<0?hint:(i===q.answer?'选对了！':'再试一次。')+
+      (q.feedback?.[i]||letters[i]+(i===q.answer?' 项符合条件。':' 项不满足题设条件。'));
   }
   options.forEach((b,i)=>b.onclick=()=>{mark(i);controller?.pick(i)});
   controller=window.labModels[q.model]({$,icon,q,reset:()=>mark(-1)});
